@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API: FastAPI",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["datawiki_intelligence.main:app", "--reload", "--port", "8000"],
+      "envFile": "${workspaceFolder}/.env",
+      "jinja": true
+    },
+    {
+      "name": "Foundry: agentdev",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "agent_dev_cli",
+      "args": ["run", "agents/foundry-orchestrator"],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Foundry Toolkit: Agent Inspector attach",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": { "host": "localhost", "port": 5678 },
+      "justMyCode": false
+    }
+  ]
+}

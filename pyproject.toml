@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "datawiki-intelligence"
+version = "0.1.0"
+description = "Enterprise knowledge and governed analytics assistant for Microsoft Fabric and Foundry"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi==0.116.1",
+  "httpx==0.28.1",
+  "markdown-it-py==4.0.0",
+  "pydantic==2.12.4",
+  "pydantic-settings==2.10.1",
+  "PyYAML==6.0.3",
+  "python-json-logger==3.3.0",
+  "uvicorn[standard]==0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "debugpy==1.8.16",
+  "mypy==1.17.1",
+  "pytest==8.4.1",
+  "pytest-asyncio==1.1.0",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.9",
+  "types-PyYAML==6.0.12.20250822",
+]
+agent-debug = [
+  "agent-dev-cli>=0.0.1b260427",
+  "debugpy==1.8.16",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datawiki_intelligence"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers --disable-warnings"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["datawiki_intelligence"]

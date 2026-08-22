@@ -1,0 +1,3 @@
+# Install in .venv-agent, not the FastAPI environment: current Starlette ranges conflict.
+agent-dev-cli>=0.0.1b260427
+debugpy==1.8.16

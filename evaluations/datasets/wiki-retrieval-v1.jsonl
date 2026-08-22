@@ -1,0 +1,2 @@
+{"id":"wiki-definition-001","question":"What does active subscriber mean?","expected_source_path":"samples/wiki/metrics/active-subscriber.md","expected_section":"Definition","synthetic":true}
+{"id":"wiki-caveat-001","question":"What caveat applies to delayed conversion events?","expected_source_path":"samples/wiki/caveats/tracking.md","expected_section":"Delayed events","synthetic":true}

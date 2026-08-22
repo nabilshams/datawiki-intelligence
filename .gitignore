@@ -1,0 +1,16 @@
+.env
+.azure/
+.foundry/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+artifacts/
+dist/
+htmlcov/
+*.egg-info/
+*.py[cod]
+coverage.xml
+infra/bicep/**/*.json
+!infra/bicep/**/*.example.json

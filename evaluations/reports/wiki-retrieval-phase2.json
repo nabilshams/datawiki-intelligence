@@ -1,0 +1,9 @@
+{
+  "dataset": "evaluations/datasets/wiki-retrieval-v1.jsonl",
+  "measured_at": "2026-08-21",
+  "metrics": {
+    "cases": 2,
+    "top_1_source_accuracy": 1.0
+  },
+  "scope": "Synthetic local retrieval only; no production quality claim"
+}

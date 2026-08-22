@@ -1,0 +1,12 @@
+.azure
+.env
+.git
+.github
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.venv
+artifacts
+docs
+infra
+tests
