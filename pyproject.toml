@@ -28,7 +28,7 @@ dev = [
   "pytest-asyncio==1.1.0",
   "pytest-cov==6.2.1",
   "ruff==0.12.9",
-  "types-PyYAML==6.0.12.20250822",
+  "types-PyYAML==6.0.12.20260815",
 ]
 agent-debug = [
   "agent-dev-cli>=0.0.1b260427",
