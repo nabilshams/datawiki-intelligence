@@ -1,0 +1,41 @@
+{
+  "executor": "<REQUIRED: executor name or alias>",
+  "executed_at_utc": "<REQUIRED: ISO 8601 timestamp>",
+  "fabric_capacity_sku": "<REQUIRED: capacity SKU>",
+  "fabric_region": "<REQUIRED: workspace region>",
+  "tenant_settings_confirmed": {
+    "fabric_enabled": false,
+    "data_agent_available": false,
+    "cross_geo_ai_processing_reviewed": false
+  },
+  "workspace": {
+    "id": "<REQUIRED: actual workspace ID>",
+    "name": "<REQUIRED: actual workspace name>"
+  },
+  "lakehouse": {
+    "id": "<REQUIRED: actual lakehouse item ID>",
+    "name": "<REQUIRED: actual lakehouse name>",
+    "loader_status": "not_run"
+  },
+  "semantic_model": {
+    "id": "<REQUIRED: actual semantic model item ID>",
+    "name": "<REQUIRED: actual semantic model name>",
+    "approved_measure_count": 17,
+    "approved_measures_created": false,
+    "measure_results_verified": false,
+    "read_permission_tested": false
+  },
+  "data_agent": {
+    "id": "<REQUIRED: actual Data Agent item ID>",
+    "name": "<REQUIRED: actual Data Agent name>",
+    "published": false,
+    "published_url": "<REQUIRED after publish: actual published URL>"
+  },
+  "tests": {
+    "total": 23,
+    "passed": 0,
+    "failed_case_ids": [],
+    "evidence_file": "<REQUIRED: path or URL to captured test results>"
+  },
+  "notes": []
+}

@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, JsonValue
 
 
 class RepositoryFile(BaseModel):
@@ -54,7 +54,7 @@ class KnowledgeSection(BaseModel):
     content_type: str = "wiki"
     classification: str = "internal"
     sensitivity: str | None = None
-    metadata: dict[str, str] = Field(default_factory=dict)
+    metadata: dict[str, JsonValue] = Field(default_factory=dict)
     last_indexed_at: datetime | None = None
 
 

@@ -1,0 +1,61 @@
+-- Run each EVALUATE statement separately in semantic model DAX query view.
+-- Full expected values are versioned in data/expected-results.json.
+
+-- Expected January 2025: Active = 12, MRR = 4619.35.
+-- Expected July 2026: Active = 283, MRR = 135607.90.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_reporting_period[period_label],
+    "Active Subscribers", [Active Subscribers],
+    "Monthly Recurring Revenue", [Monthly Recurring Revenue]
+)
+ORDER BY dim_reporting_period[period_label]
+
+-- Expected regions: APAC = 110, EMEA = 104, North America = 69.
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        dim_customer[region],
+        "Active Subscribers", [Active Subscribers]
+    ),
+    dim_reporting_period[period_label] = "July 2026"
+)
+ORDER BY dim_customer[region]
+
+-- Expected plans: Business = 65, Enterprise = 30, Growth = 71, Starter = 117.
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS(
+        dim_plan[plan_name],
+        "Active Subscribers", [Active Subscribers]
+    ),
+    dim_reporting_period[period_label] = "July 2026"
+)
+ORDER BY dim_plan[plan_name]
+
+-- Expected: Active Seats = 25923, MAU = 16090, Adoption = 0.62068,
+-- API Calls = 2564274, Support Cases = 31, Avg Resolution = 15.64, Avg CSAT = 3.03.
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Active Seats", [Active Seats],
+        "Monthly Active Users", [Monthly Active Users],
+        "Seat Adoption Rate", [Seat Adoption Rate],
+        "API Calls", [API Calls],
+        "Support Cases", [Support Cases],
+        "Average Resolution Hours", [Average Resolution Hours],
+        "Average Satisfaction Score", [Average Satisfaction Score]
+    ),
+    dim_reporting_period[period_label] = "July 2026"
+)
+
+-- Expected: New = 1, Churned = 2, Net Change = -1.
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "New Subscribers", [New Subscribers],
+        "Churned Subscribers", [Churned Subscribers],
+        "Net Subscriber Change", [Net Subscriber Change]
+    ),
+    dim_reporting_period[period_label] = "July 2026"
+)

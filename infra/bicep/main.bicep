@@ -13,6 +13,15 @@ param enableExternalIngress bool = environmentName == 'development'
 param useSyntheticKnowledge bool = environmentName != 'production'
 param deploySearch bool = environmentName == 'production'
 param deployFoundry bool = environmentName == 'production'
+param authoritativeRepositoryUrl string = ''
+param mirrorRepositoryUrl string = ''
+param repositoryProvider string = 'github'
+param repositoryBranch string = 'main'
+param repositoryPathFilter string = 'samples/wiki/**/*.md'
+param githubTokenSecretName string = 'github-token'
+param useKeyVaultForGithubToken bool = environmentName == 'production'
+@secure()
+param githubToken string = ''
 param tags object = {
   application: 'datawiki-intelligence'
   environment: environmentName
@@ -23,7 +32,9 @@ var suffix = toLower(uniqueString(subscription().id, resourceGroup().id, environ
 var baseName = '${resourcePrefix}-${environmentName}-${take(suffix, 6)}'
 var storageName = take(replace('${resourcePrefix}${environmentName}${suffix}', '-', ''), 24)
 var registryName = take(replace('${resourcePrefix}${environmentName}${suffix}', '-', ''), 50)
+var keyVaultName = take(replace('${resourcePrefix}-${environmentName}-${suffix}', '-', ''), 24)
 var containerRepository = 'datawiki-intelligence'
+var useGithubCredential = useKeyVaultForGithubToken || !empty(githubToken)
 var diagnostics = [
   {
     name: 'send-to-log-analytics'
@@ -58,6 +69,26 @@ module appInsights 'br/public:avm/res/insights/component:0.8.0' = {
     location: location
     workspaceResourceId: logAnalytics.outputs.resourceId
     disableLocalAuth: true
+    tags: tags
+  }
+}
+
+module keyVault 'br/public:avm/res/key-vault/vault:0.14.0' = if (useKeyVaultForGithubToken) {
+  name: 'key-vault'
+  params: {
+    name: keyVaultName
+    location: location
+    enableRbacAuthorization: true
+    enablePurgeProtection: environmentName == 'production'
+    publicNetworkAccess: enablePublicNetworkAccess ? 'Enabled' : 'Disabled'
+    roleAssignments: [
+      {
+        principalId: identity.outputs.principalId
+        principalType: 'ServicePrincipal'
+        roleDefinitionIdOrName: 'Key Vault Secrets User'
+      }
+    ]
+    diagnosticSettings: diagnostics
     tags: tags
   }
 }
@@ -175,15 +206,24 @@ module api 'br/public:avm/res/app/container-app:0.23.0' = {
         name: 'api'
         image: '${registry.outputs.loginServer}/${containerRepository}:${containerImageTag}'
         resources: { cpu: json('0.5'), memory: '1Gi' }
-        env: [
+        env: concat([
           { name: 'DATAWIKI_ENVIRONMENT', value: environmentName }
           { name: 'DATAWIKI_AUTH_MODE', value: 'entra' }
           { name: 'DATAWIKI_KNOWLEDGE_SOURCE_MODE', value: useSyntheticKnowledge ? 'synthetic' : 'repository' }
-          { name: 'DATAWIKI_SEARCH_ENDPOINT', value: deploySearch ? search.outputs.endpoint : '' }
-          { name: 'DATAWIKI_FOUNDRY_PROJECT_ENDPOINT', value: deployFoundry ? foundry.outputs.endpoint : '' }
+          { name: 'DATAWIKI_REPOSITORY_PROVIDER', value: repositoryProvider }
+          { name: 'DATAWIKI_AUTHORITATIVE_REPOSITORY_URL', value: authoritativeRepositoryUrl }
+          { name: 'DATAWIKI_MIRROR_REPOSITORY_URL', value: mirrorRepositoryUrl }
+          { name: 'DATAWIKI_REPOSITORY_BRANCH', value: repositoryBranch }
+          { name: 'DATAWIKI_REPOSITORY_PATH_FILTER', value: repositoryPathFilter }
+          { name: 'DATAWIKI_KNOWLEDGE_INDEX_PATH', value: '/tmp/datawiki/knowledge-index.json' }
+          { name: 'DATAWIKI_INGESTION_DEAD_LETTER_PATH', value: '/tmp/datawiki/ingestion-dead-letter.jsonl' }
+          { name: 'DATAWIKI_SEARCH_ENDPOINT', value: deploySearch ? search!.outputs.endpoint : '' }
+          { name: 'DATAWIKI_FOUNDRY_PROJECT_ENDPOINT', value: deployFoundry ? foundry!.outputs.endpoint : '' }
           { name: 'DATAWIKI_DOWNLOAD_STORAGE_ACCOUNT_URL', value: storage.outputs.primaryBlobEndpoint }
           { name: 'DATAWIKI_APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights.outputs.connectionString }
-        ]
+        ], useGithubCredential ? [
+          { name: 'DATAWIKI_GITHUB_TOKEN', secretRef: 'github-token' }
+        ] : [])
         probes: [
           { type: 'Liveness', httpGet: { path: '/health', port: 8000 }, initialDelaySeconds: 10 }
           { type: 'Readiness', httpGet: { path: '/ready', port: 8000 }, initialDelaySeconds: 5 }
@@ -191,6 +231,18 @@ module api 'br/public:avm/res/app/container-app:0.23.0' = {
       }
     ]
     managedIdentities: { userAssignedResourceIds: [identity.outputs.resourceId] }
+    secrets: !useGithubCredential ? [] : useKeyVaultForGithubToken ? [
+      {
+        name: 'github-token'
+        keyVaultUrl: '${keyVault!.outputs.uri}secrets/${githubTokenSecretName}'
+        identity: identity.outputs.resourceId
+      }
+    ] : [
+      {
+        name: 'github-token'
+        value: githubToken
+      }
+    ]
     registries: [
       {
         server: registry.outputs.loginServer
@@ -214,6 +266,7 @@ output containerImage string = '${registry.outputs.loginServer}/${containerRepos
 output containerRegistryName string = registry.outputs.name
 output containerRegistryLoginServer string = registry.outputs.loginServer
 output identityPrincipalId string = identity.outputs.principalId
-output searchEndpoint string = deploySearch ? search.outputs.endpoint : ''
-output foundryEndpoint string = deployFoundry ? foundry.outputs.endpoint : ''
+output keyVaultName string = useKeyVaultForGithubToken ? keyVault!.outputs.name : ''
+output searchEndpoint string = deploySearch ? search!.outputs.endpoint : ''
+output foundryEndpoint string = deployFoundry ? foundry!.outputs.endpoint : ''
 output storageEndpoint string = storage.outputs.primaryBlobEndpoint

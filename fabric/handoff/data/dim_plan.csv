@@ -1,0 +1,5 @@
+plan_key,plan_name,plan_tier,list_monthly_price,included_seats,billing_frequency,data_classification
+PLAN-SYN-STARTER,Starter,1,99.00,5,Monthly,synthetic
+PLAN-SYN-GROWTH,Growth,2,299.00,25,Monthly,synthetic
+PLAN-SYN-BUSINESS,Business,3,799.00,100,Monthly,synthetic
+PLAN-SYN-ENTERPRISE,Enterprise,4,1999.00,500,Monthly,synthetic

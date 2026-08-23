@@ -124,7 +124,8 @@ class GitHubRepositoryProvider:
         )
         if blob.get("encoding") != "base64":
             raise RepositoryProviderError(f"unsupported GitHub blob encoding for {item['path']}")
-        content = base64.b64decode(blob["content"], validate=True).decode("utf-8")
+        encoded_content = "".join(str(blob["content"]).split())
+        content = base64.b64decode(encoded_content, validate=True).decode("utf-8")
         path = str(item["path"])
         return RepositoryFile(
             path=path,

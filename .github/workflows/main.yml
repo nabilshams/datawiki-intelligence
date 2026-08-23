@@ -1,4 +1,4 @@
-name: Development deployment
+name: Foundry IQ test deployment
 
 on:
   push:
@@ -13,49 +13,29 @@ jobs:
   validate:
     uses: ./.github/workflows/reusable-validation.yml
 
-  build-and-deploy-development:
+  deploy-foundry-iq-test:
     needs: validate
-    if: ${{ vars.ENABLE_DEVELOPMENT_DEPLOYMENT == 'true' }}
+    if: ${{ vars.ENABLE_FOUNDRY_IQ_TEST_DEPLOYMENT == 'true' }}
     runs-on: ubuntu-latest
-    environment: development
+    environment: test
     steps:
       - uses: actions/checkout@v4
+      - uses: azure/setup-bicep@v2
       - uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Provision registry
-        id: registry
-        shell: bash
-        run: |
-          registry_name=$(az deployment group create \
-            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --template-file infra/bicep/registry.bicep \
-            --parameters environmentName=development \
-            --query properties.outputs.registryName.value \
-            --output tsv \
-            --only-show-errors)
-          echo "name=$registry_name" >> "$GITHUB_OUTPUT"
-      - name: Build immutable image in ACR
-        run: |
-          az acr build \
-            --registry "${{ steps.registry.outputs.name }}" \
-            --image "datawiki-intelligence:${{ github.sha }}" \
-            --file Dockerfile \
-            --only-show-errors \
-            .
-      - name: Deploy development
+      - name: Deploy Foundry IQ test infrastructure
         id: deploy
         shell: bash
         run: |
-          api_fqdn=$(az deployment group create \
+          search_endpoint=$(az deployment group create \
             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-            --template-file infra/bicep/main.bicep \
-            --parameters environmentName=development containerImageTag="${{ github.sha }}" \
-            --query properties.outputs.apiFqdn.value \
+            --parameters infra/bicep/environments/foundry-iq-test.bicepparam \
+            --query properties.outputs.searchEndpoint.value \
             --output tsv \
             --only-show-errors)
-          echo "api_fqdn=$api_fqdn" >> "$GITHUB_OUTPUT"
-      - name: Smoke test development
-        run: curl --fail --retry 5 --retry-all-errors "https://${{ steps.deploy.outputs.api_fqdn }}/health"
+          echo "search_endpoint=$search_endpoint" >> "$GITHUB_OUTPUT"
+      - name: Report deployment target
+        run: echo "Foundry IQ search endpoint is ${{ steps.deploy.outputs.search_endpoint }}"

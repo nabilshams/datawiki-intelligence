@@ -25,11 +25,13 @@ async def test_github_provider_filters_markdown_and_preserves_commit() -> None:
                     ],
                 },
             )
+        encoded = base64.b64encode(b"# A\n\nSynthetic.").decode()
+        wrapped = f"{encoded[:8]}\n{encoded[8:]}\n"
         return httpx.Response(
             200,
             json={
                 "encoding": "base64",
-                "content": base64.b64encode(b"# A\n\nSynthetic.").decode(),
+                "content": wrapped,
             },
         )
 

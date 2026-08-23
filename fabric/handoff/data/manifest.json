@@ -1,0 +1,35 @@
+{
+  "classification": "synthetic",
+  "files": {
+    "dim_customer.csv": {
+      "rows": 300,
+      "sha256": "3aea000c05b3d8603293d1acf65a96392eda393a1487401a613503592826a7b7"
+    },
+    "dim_plan.csv": {
+      "rows": 4,
+      "sha256": "59199b3216b3ddf9bf8b41fac0d5e47eae7c1f2cd13e3dc1ba0e1212a40e246a"
+    },
+    "dim_reporting_period.csv": {
+      "rows": 19,
+      "sha256": "8375ba00257ac4c4030ade9d78a219e53b0b230de2b82596853ca3e7f47bafe6"
+    },
+    "fact_product_usage.csv": {
+      "rows": 3279,
+      "sha256": "be51a70fe09572d09130a18c458fa973da7ae23baab827ad97977e0f92f0d424"
+    },
+    "fact_subscription_event.csv": {
+      "rows": 471,
+      "sha256": "44ae9f03dc80933eb41cd6d440e270dc926deb29d046c583edc2328e09e78911"
+    },
+    "fact_subscription_snapshot.csv": {
+      "rows": 3441,
+      "sha256": "480848b82ff56ddbf793838552d579a66fa670ef3d0ffa2ec3602dbfcc8b90f4"
+    },
+    "fact_support_case.csv": {
+      "rows": 374,
+      "sha256": "5f97bf21eb46486581c28ca8a76aecc171e94b7b3799b10e8df3149b159c2843"
+    }
+  },
+  "generator": "scripts/generate_fabric_synthetic_data.py",
+  "seed": 20260823
+}

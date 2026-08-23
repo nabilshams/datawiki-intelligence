@@ -1,6 +1,6 @@
 import re
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from datawiki_intelligence.knowledge.index import KnowledgeIndexState, LocalKnowledgeIndex
 from datawiki_intelligence.knowledge.models import (
@@ -112,9 +112,23 @@ class KnowledgeIngestionService:
 def _broken_links(sections: list[KnowledgeSection], known_paths: set[str]) -> list[LinkIssue]:
     issues: list[LinkIssue] = []
     seen: set[tuple[str, str]] = set()
+    bundle_roots = {
+        str(PurePosixPath(section.source_path).parent)
+        for section in sections
+        if section.source_path.endswith("/index.md")
+        and section.metadata.get("okf_version") is not None
+    }
     for section in sections:
+        bundle_root = next(
+            (
+                root
+                for root in sorted(bundle_roots, key=len, reverse=True)
+                if section.source_path.startswith(f"{root}/")
+            ),
+            None,
+        )
         for link in section.links:
-            resolved = resolve_internal_link(section.source_path, link.target)
+            resolved = resolve_internal_link(section.source_path, link.target, bundle_root)
             key = (section.source_path, link.target)
             fragment = link.target.partition("#")[2]
             known_headings = {

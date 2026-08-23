@@ -1,0 +1,53 @@
+{
+  "classification": "synthetic",
+  "latest_period": "July 2026",
+  "monthly": {
+    "January 2025": {"active_subscribers": 12, "monthly_recurring_revenue": 4619.35},
+    "February 2025": {"active_subscribers": 33, "monthly_recurring_revenue": 14539.85},
+    "March 2025": {"active_subscribers": 49, "monthly_recurring_revenue": 21559.90},
+    "April 2025": {"active_subscribers": 71, "monthly_recurring_revenue": 31874.55},
+    "May 2025": {"active_subscribers": 90, "monthly_recurring_revenue": 37901.95},
+    "June 2025": {"active_subscribers": 101, "monthly_recurring_revenue": 43951.70},
+    "July 2025": {"active_subscribers": 123, "monthly_recurring_revenue": 54486.65},
+    "August 2025": {"active_subscribers": 139, "monthly_recurring_revenue": 59811.70},
+    "September 2025": {"active_subscribers": 154, "monthly_recurring_revenue": 70018.00},
+    "October 2025": {"active_subscribers": 176, "monthly_recurring_revenue": 77517.35},
+    "November 2025": {"active_subscribers": 190, "monthly_recurring_revenue": 84019.60},
+    "December 2025": {"active_subscribers": 209, "monthly_recurring_revenue": 93751.85},
+    "January 2026": {"active_subscribers": 225, "monthly_recurring_revenue": 104366.85},
+    "February 2026": {"active_subscribers": 242, "monthly_recurring_revenue": 109931.00},
+    "March 2026": {"active_subscribers": 262, "monthly_recurring_revenue": 120477.75},
+    "April 2026": {"active_subscribers": 279, "monthly_recurring_revenue": 127037.05},
+    "May 2026": {"active_subscribers": 283, "monthly_recurring_revenue": 131707.65},
+    "June 2026": {"active_subscribers": 283, "monthly_recurring_revenue": 134097.80},
+    "July 2026": {"active_subscribers": 283, "monthly_recurring_revenue": 135607.90}
+  },
+  "july_2026": {
+    "active_subscribers_by_region": {
+      "APAC": 110,
+      "EMEA": 104,
+      "North America": 69
+    },
+    "active_subscribers_by_segment": {
+      "Enterprise": 30,
+      "Midmarket": 85,
+      "Small Business": 168
+    },
+    "active_subscribers_by_plan": {
+      "Business": 65,
+      "Enterprise": 30,
+      "Growth": 71,
+      "Starter": 117
+    },
+    "active_seats": 25923,
+    "monthly_active_users": 16090,
+    "sessions": 162345,
+    "api_calls": 2564274,
+    "storage_gb": 12481.00,
+    "support_cases": 31,
+    "average_resolution_hours": 15.64,
+    "average_satisfaction_score": 3.03,
+    "activated_events": 1,
+    "cancelled_events": 2
+  }
+}

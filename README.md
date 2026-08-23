@@ -28,22 +28,29 @@ py -3.12 -m venv .venv-agent
 .venv\Scripts\python -m pytest
 ```
 
-## Remote container build
+## Foundry IQ test deployment
 
-Docker Desktop is not required. The repository provisions Azure Container Registry and uses
-ACR Tasks to build the image on Azure-hosted workers. Supply an existing resource group and an
-immutable tag such as a Git commit SHA:
+The deployed test query path uses Foundry IQ and the `datawiki-orchestrator` Foundry prompt agent.
+It does not require Docker Desktop, Azure Container Registry, or Azure Container Apps. Deploy the
+isolated Foundry account, project, and Azure AI Search service with:
 
 ```powershell
-.\scripts\build_acr.ps1 `
-  -ResourceGroup $env:AZURE_RESOURCE_GROUP `
-  -EnvironmentName development `
-  -ImageTag (git rev-parse HEAD)
+az deployment group create `
+  --resource-group $env:AZURE_RESOURCE_GROUP `
+  --parameters infra/bicep/environments/foundry-iq-test.bicepparam
 ```
 
-The script does not authenticate interactively, create a resource group, or infer a subscription.
-It deploys the registry idempotently and prints the fully qualified image reference. See
-[ACR build and deployment](docs/deployment/acr-build.md) for permissions and the full sequence.
+Run the intentional one-time GitHub snapshot ingestion after deployment:
+
+```powershell
+.venv\Scripts\python scripts\setup_foundry_iq.py `
+  --search-endpoint https://<search-service>.search.windows.net
+```
+
+Agent instructions are versioned in
+[agents/foundry-orchestrator/instructions.md](agents/foundry-orchestrator/instructions.md). The
+legacy container templates remain for deployment-history reference but are not used by active
+workflows.
 
 ## Configuration
 
@@ -51,15 +58,25 @@ Copy `.env.example` to `.env` and supply only values for resources that exist in
 
 ## Repository ingestion
 
-Local mode ingests the clearly labelled synthetic Markdown under `samples/wiki`. For a real
-repository, set `DATAWIKI_REPOSITORY_PROVIDER` to `github` or `bitbucket`, provide the HTTPS
-authoritative repository URL, branch, path filter, and a short-lived token through the deployment
-secret store. The provider origin is validated and the token is redacted by the settings contract.
+DataWiki content is an Open Knowledge Format v0.2 bundle: linked Markdown concepts with YAML
+frontmatter for type, provenance, trust, lifecycle, authorization classification, and tags. Local
+mode ingests the clearly labelled synthetic bundle under `samples/wiki`. For a real repository,
+set `DATAWIKI_REPOSITORY_PROVIDER` to `github` or `bitbucket`, provide the HTTPS authoritative
+repository URL, branch, and path filter. Public GitHub repositories require no token.
+For a private repository, supply a short-lived token through the deployment secret store. The
+provider origin is validated and configured tokens are redacted by the settings contract.
 
 Reconciliation preserves commit, path, section, repository, source URL, classification, supplied
 front matter, and checksums. It detects additions, updates, deletions, renames, duplicate content,
 broken internal file/section links, and failed items. See
 [wiki ingestion operations](docs/operations/wiki-ingestion.md).
+
+Generate and validate the synthetic OKF bundle with:
+
+```powershell
+.venv\Scripts\python scripts\generate_okf_bundle.py
+.venv\Scripts\python scripts\validate_okf_bundle.py
+```
 
 Run the measured synthetic retrieval evaluation with:
 
@@ -67,7 +84,27 @@ Run the measured synthetic retrieval evaluation with:
 .venv\Scripts\python evaluations\runners\wiki_retrieval.py
 ```
 
-The current report covers two synthetic cases only and is not a production quality claim.
+The current report covers 12 synthetic OKF retrieval cases and is not a production quality claim.
+
+Run the Foundry prompt-agent evaluation with:
+
+```powershell
+.venv\Scripts\python evaluations\runners\foundry_agent.py `
+  --project-endpoint https://<foundry-account>.services.ai.azure.com/api/projects/<project>
+```
+
+## Fabric execution handoff
+
+The repository includes a test-only package for an authorized Fabric user to create the synthetic
+Lakehouse tables, semantic model, and Fabric Data Agent without receiving customer data or guessed
+tenant identifiers. Start with the
+[Fabric Data Agent execution handoff](fabric/handoff/README.md).
+
+Validate the package locally with:
+
+```powershell
+.venv\Scripts\python scripts\validate_fabric_handoff.py
+```
 
 ## Current scope
 

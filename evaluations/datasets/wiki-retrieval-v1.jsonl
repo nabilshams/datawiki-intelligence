@@ -1,2 +1,12 @@
 {"id":"wiki-definition-001","question":"What does active subscriber mean?","expected_source_path":"samples/wiki/metrics/active-subscriber.md","expected_section":"Definition","synthetic":true}
 {"id":"wiki-caveat-001","question":"What caveat applies to delayed conversion events?","expected_source_path":"samples/wiki/caveats/tracking.md","expected_section":"Delayed events","synthetic":true}
+{"id":"wiki-dataset-001","question":"What is included in the synthetic subscription analytics dataset?","expected_source_path":"samples/wiki/datasets/subscription-analytics.md","expected_section":"Scope","synthetic":true}
+{"id":"wiki-table-001","question":"What is the grain of the subscription snapshot fact table?","expected_source_path":"samples/wiki/tables/fact_subscription_snapshot.md","expected_section":"Grain","synthetic":true}
+{"id":"wiki-schema-001","question":"Which fields are in the product usage fact table?","expected_source_path":"samples/wiki/tables/fact_product_usage.md","expected_section":"Schema","synthetic":true}
+{"id":"wiki-join-001","question":"How does the support case fact join to customer and reporting period?","expected_source_path":"samples/wiki/tables/fact_support_case.md","expected_section":"Joins","synthetic":true}
+{"id":"wiki-mrr-001","question":"Define monthly recurring revenue and its caveat.","expected_source_path":"samples/wiki/metrics/monthly-recurring-revenue.md","expected_section":"Definition","synthetic":true}
+{"id":"wiki-arr-001","question":"Is annual recurring revenue recognized revenue or a forecast?","expected_source_path":"samples/wiki/metrics/annual-recurring-revenue.md","expected_section":"Caveats","synthetic":true}
+{"id":"wiki-lifecycle-001","question":"How is churned subscribers defined?","expected_source_path":"samples/wiki/metrics/churned-subscribers.md","expected_section":"Definition","synthetic":true}
+{"id":"wiki-adoption-001","question":"What does seat adoption rate measure?","expected_source_path":"samples/wiki/metrics/seat-adoption-rate.md","expected_section":"Definition","synthetic":true}
+{"id":"wiki-support-001","question":"What is average resolution hours and is it an SLA measure?","expected_source_path":"samples/wiki/metrics/average-resolution-hours.md","expected_section":"Definition","synthetic":true}
+{"id":"wiki-causal-001","question":"Can this synthetic model explain why a metric changed?","expected_source_path":"samples/wiki/caveats/tracking.md","expected_section":"No causal evidence","synthetic":true}

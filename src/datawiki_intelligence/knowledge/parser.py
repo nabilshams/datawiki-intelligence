@@ -1,9 +1,11 @@
 import hashlib
+from datetime import date, datetime
 from pathlib import PurePosixPath
 
 import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
+from pydantic import JsonValue
 
 from datawiki_intelligence.knowledge.chunking import chunk_markdown
 from datawiki_intelligence.knowledge.models import (
@@ -63,10 +65,10 @@ class MarkdownSectionParser:
                         authoritative_repository=snapshot.authoritative_repository,
                         mirror_repository=snapshot.mirror_repository,
                         branch=snapshot.branch,
-                        business_domain=metadata.get("business_domain"),
-                        content_type=metadata.get("content_type", "wiki"),
-                        classification=metadata.get("classification", "internal"),
-                        sensitivity=metadata.get("sensitivity"),
+                        business_domain=_optional_string(metadata, "business_domain"),
+                        content_type=_optional_string(metadata, "content_type") or "wiki",
+                        classification=_optional_string(metadata, "classification") or "internal",
+                        sensitivity=_optional_string(metadata, "sensitivity"),
                         metadata=metadata,
                     )
                 )
@@ -104,13 +106,22 @@ class MarkdownSectionParser:
         return links
 
 
-def resolve_internal_link(source_path: str, target: str) -> str | None:
+def resolve_internal_link(
+    source_path: str,
+    target: str,
+    bundle_root: str | None = None,
+) -> str | None:
     path_part = target.split("#", maxsplit=1)[0]
     if not path_part:
         return source_path
     if not _is_internal_link(target, source_path):
         return None
-    resolved = PurePosixPath(source_path).parent.joinpath(path_part)
+    if path_part.startswith("/") and bundle_root is not None:
+        resolved = PurePosixPath(bundle_root).joinpath(path_part.removeprefix("/"))
+    else:
+        resolved = PurePosixPath(source_path).parent.joinpath(path_part)
+    if path_part.endswith("/"):
+        resolved = resolved.joinpath("index.md")
     parts: list[str] = []
     for part in resolved.parts:
         if part == "..":
@@ -127,7 +138,7 @@ def _is_internal_link(target: str, source_path: str) -> bool:
     return not lowered.startswith(("http://", "https://", "mailto:", "tel:"))
 
 
-def _front_matter(content: str) -> tuple[str, dict[str, str]]:
+def _front_matter(content: str) -> tuple[str, dict[str, JsonValue]]:
     normalized = content.replace("\r\n", "\n")
     if not normalized.startswith("---\n"):
         return normalized, {}
@@ -137,5 +148,24 @@ def _front_matter(content: str) -> tuple[str, dict[str, str]]:
     parsed = yaml.safe_load(normalized[4:boundary]) or {}
     if not isinstance(parsed, dict):
         raise ValueError("Markdown front matter must be a mapping")
-    metadata = {str(key): str(value) for key, value in parsed.items() if value is not None}
+    metadata = {str(key): _json_value(value) for key, value in parsed.items() if value is not None}
     return normalized[boundary + 5 :], metadata
+
+
+def _optional_string(metadata: dict[str, JsonValue], key: str) -> str | None:
+    value = metadata.get(key)
+    return value if isinstance(value, str) else None
+
+
+def _json_value(value: object) -> JsonValue:
+    if value is None or isinstance(value, str | int | float | bool):
+        return value
+    if isinstance(value, datetime):
+        return value.isoformat().replace("+00:00", "Z")
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, list):
+        return [_json_value(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): _json_value(item) for key, item in value.items()}
+    raise ValueError(f"Unsupported YAML front matter value: {type(value).__name__}")

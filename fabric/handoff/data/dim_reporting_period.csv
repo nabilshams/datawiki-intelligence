@@ -1,0 +1,20 @@
+period_key,period_start,period_end,period_label,calendar_year,calendar_quarter,calendar_month_number,calendar_month_name,is_closed,data_classification
+202501,2025-01-01,2025-01-31,January 2025,2025,Q1,1,January,true,synthetic
+202502,2025-02-01,2025-02-28,February 2025,2025,Q1,2,February,true,synthetic
+202503,2025-03-01,2025-03-31,March 2025,2025,Q1,3,March,true,synthetic
+202504,2025-04-01,2025-04-30,April 2025,2025,Q2,4,April,true,synthetic
+202505,2025-05-01,2025-05-31,May 2025,2025,Q2,5,May,true,synthetic
+202506,2025-06-01,2025-06-30,June 2025,2025,Q2,6,June,true,synthetic
+202507,2025-07-01,2025-07-31,July 2025,2025,Q3,7,July,true,synthetic
+202508,2025-08-01,2025-08-31,August 2025,2025,Q3,8,August,true,synthetic
+202509,2025-09-01,2025-09-30,September 2025,2025,Q3,9,September,true,synthetic
+202510,2025-10-01,2025-10-31,October 2025,2025,Q4,10,October,true,synthetic
+202511,2025-11-01,2025-11-30,November 2025,2025,Q4,11,November,true,synthetic
+202512,2025-12-01,2025-12-31,December 2025,2025,Q4,12,December,true,synthetic
+202601,2026-01-01,2026-01-31,January 2026,2026,Q1,1,January,true,synthetic
+202602,2026-02-01,2026-02-28,February 2026,2026,Q1,2,February,true,synthetic
+202603,2026-03-01,2026-03-31,March 2026,2026,Q1,3,March,true,synthetic
+202604,2026-04-01,2026-04-30,April 2026,2026,Q2,4,April,true,synthetic
+202605,2026-05-01,2026-05-31,May 2026,2026,Q2,5,May,true,synthetic
+202606,2026-06-01,2026-06-30,June 2026,2026,Q2,6,June,true,synthetic
+202607,2026-07-01,2026-07-31,July 2026,2026,Q3,7,July,true,synthetic

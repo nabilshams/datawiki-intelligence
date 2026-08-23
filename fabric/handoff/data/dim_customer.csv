@@ -1,0 +1,301 @@
+customer_key,customer_name,segment,industry,region,country,acquisition_channel,signup_date,discount_percent,account_team,data_classification
+CUST-SYN-0001,Synthetic Customer 0001,Midmarket,Retail,EMEA,United Kingdom,Marketplace,2025-08-04,5,Synthetic Team 02,synthetic
+CUST-SYN-0002,Synthetic Customer 0002,Midmarket,Financial Services,APAC,Singapore,Digital,2026-03-07,10,Synthetic Team 03,synthetic
+CUST-SYN-0003,Synthetic Customer 0003,Midmarket,Retail,EMEA,France,Partner,2025-06-10,15,Synthetic Team 04,synthetic
+CUST-SYN-0004,Synthetic Customer 0004,Small Business,Financial Services,North America,Canada,Direct,2026-01-13,0,Synthetic Team 05,synthetic
+CUST-SYN-0005,Synthetic Customer 0005,Small Business,Retail,APAC,New Zealand,Marketplace,2025-04-16,5,Synthetic Team 06,synthetic
+CUST-SYN-0006,Synthetic Customer 0006,Small Business,Financial Services,EMEA,Germany,Digital,2025-11-19,10,Synthetic Team 07,synthetic
+CUST-SYN-0007,Synthetic Customer 0007,Small Business,Retail,North America,United States,Partner,2025-02-22,15,Synthetic Team 08,synthetic
+CUST-SYN-0008,Synthetic Customer 0008,Small Business,Financial Services,APAC,Australia,Direct,2025-09-25,0,Synthetic Team 09,synthetic
+CUST-SYN-0009,Synthetic Customer 0009,Small Business,Retail,EMEA,Germany,Marketplace,2026-04-28,5,Synthetic Team 10,synthetic
+CUST-SYN-0010,Synthetic Customer 0010,Enterprise,Financial Services,North America,United States,Digital,2025-07-31,10,Synthetic Team 11,synthetic
+CUST-SYN-0011,Synthetic Customer 0011,Midmarket,Retail,APAC,Australia,Partner,2026-03-03,15,Synthetic Team 12,synthetic
+CUST-SYN-0012,Synthetic Customer 0012,Midmarket,Financial Services,EMEA,United Kingdom,Direct,2025-06-07,0,Synthetic Team 01,synthetic
+CUST-SYN-0013,Synthetic Customer 0013,Midmarket,Retail,APAC,Singapore,Marketplace,2026-01-09,5,Synthetic Team 02,synthetic
+CUST-SYN-0014,Synthetic Customer 0014,Small Business,Financial Services,EMEA,France,Digital,2025-04-13,10,Synthetic Team 03,synthetic
+CUST-SYN-0015,Synthetic Customer 0015,Small Business,Retail,North America,Canada,Partner,2025-11-16,15,Synthetic Team 04,synthetic
+CUST-SYN-0016,Synthetic Customer 0016,Small Business,Financial Services,APAC,New Zealand,Direct,2025-02-21,0,Synthetic Team 05,synthetic
+CUST-SYN-0017,Synthetic Customer 0017,Small Business,Retail,EMEA,Germany,Marketplace,2025-09-22,5,Synthetic Team 06,synthetic
+CUST-SYN-0018,Synthetic Customer 0018,Small Business,Financial Services,North America,Canada,Digital,2026-04-25,10,Synthetic Team 07,synthetic
+CUST-SYN-0019,Synthetic Customer 0019,Small Business,Retail,APAC,New Zealand,Partner,2025-07-27,15,Synthetic Team 08,synthetic
+CUST-SYN-0020,Synthetic Customer 0020,Enterprise,Financial Services,EMEA,Germany,Direct,2026-02-05,0,Synthetic Team 09,synthetic
+CUST-SYN-0021,Synthetic Customer 0021,Midmarket,Retail,North America,United States,Marketplace,2025-05-02,5,Synthetic Team 10,synthetic
+CUST-SYN-0022,Synthetic Customer 0022,Midmarket,Financial Services,APAC,Australia,Digital,2026-01-05,10,Synthetic Team 11,synthetic
+CUST-SYN-0023,Synthetic Customer 0023,Midmarket,Retail,EMEA,United Kingdom,Partner,2025-04-10,15,Synthetic Team 12,synthetic
+CUST-SYN-0024,Synthetic Customer 0024,Small Business,Financial Services,APAC,Singapore,Direct,2025-11-13,0,Synthetic Team 01,synthetic
+CUST-SYN-0025,Synthetic Customer 0025,Small Business,Retail,EMEA,France,Marketplace,2025-02-20,5,Synthetic Team 02,synthetic
+CUST-SYN-0026,Synthetic Customer 0026,Small Business,Financial Services,North America,Canada,Digital,2025-09-19,10,Synthetic Team 03,synthetic
+CUST-SYN-0027,Synthetic Customer 0027,Small Business,Retail,APAC,Singapore,Partner,2026-04-22,15,Synthetic Team 04,synthetic
+CUST-SYN-0028,Synthetic Customer 0028,Small Business,Financial Services,EMEA,France,Direct,2025-07-23,0,Synthetic Team 05,synthetic
+CUST-SYN-0029,Synthetic Customer 0029,Small Business,Retail,North America,Canada,Marketplace,2026-02-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0030,Synthetic Customer 0030,Enterprise,Financial Services,APAC,New Zealand,Digital,2025-05-29,10,Synthetic Team 07,synthetic
+CUST-SYN-0031,Synthetic Customer 0031,Midmarket,Retail,EMEA,Germany,Partner,2025-12-01,15,Synthetic Team 08,synthetic
+CUST-SYN-0032,Synthetic Customer 0032,Midmarket,Financial Services,North America,United States,Direct,2025-03-04,0,Synthetic Team 09,synthetic
+CUST-SYN-0033,Synthetic Customer 0033,Midmarket,Retail,APAC,Australia,Marketplace,2025-11-10,5,Synthetic Team 10,synthetic
+CUST-SYN-0034,Synthetic Customer 0034,Small Business,Financial Services,EMEA,United Kingdom,Digital,2025-02-19,10,Synthetic Team 11,synthetic
+CUST-SYN-0035,Synthetic Customer 0035,Small Business,Retail,APAC,Singapore,Partner,2025-09-16,15,Synthetic Team 12,synthetic
+CUST-SYN-0036,Synthetic Customer 0036,Small Business,Financial Services,APAC,Australia,Direct,2026-04-19,0,Synthetic Team 01,synthetic
+CUST-SYN-0037,Synthetic Customer 0037,Small Business,Retail,EMEA,United Kingdom,Marketplace,2025-07-19,5,Synthetic Team 02,synthetic
+CUST-SYN-0038,Synthetic Customer 0038,Small Business,Financial Services,APAC,Singapore,Digital,2026-02-03,10,Synthetic Team 03,synthetic
+CUST-SYN-0039,Synthetic Customer 0039,Small Business,Retail,EMEA,France,Partner,2025-05-25,15,Synthetic Team 04,synthetic
+CUST-SYN-0040,Synthetic Customer 0040,Enterprise,Financial Services,North America,Canada,Direct,2025-12-28,0,Synthetic Team 05,synthetic
+CUST-SYN-0041,Synthetic Customer 0041,Midmarket,Retail,APAC,New Zealand,Marketplace,2025-03-31,5,Synthetic Team 06,synthetic
+CUST-SYN-0042,Synthetic Customer 0042,Midmarket,Financial Services,EMEA,Germany,Digital,2025-10-03,10,Synthetic Team 07,synthetic
+CUST-SYN-0043,Synthetic Customer 0043,Midmarket,Retail,North America,United States,Partner,2025-01-06,15,Synthetic Team 08,synthetic
+CUST-SYN-0044,Synthetic Customer 0044,Small Business,Financial Services,APAC,Australia,Direct,2025-09-13,0,Synthetic Team 09,synthetic
+CUST-SYN-0045,Synthetic Customer 0045,Small Business,Retail,EMEA,Germany,Marketplace,2026-04-16,5,Synthetic Team 10,synthetic
+CUST-SYN-0046,Synthetic Customer 0046,Small Business,Financial Services,North America,United States,Digital,2025-07-15,10,Synthetic Team 11,synthetic
+CUST-SYN-0047,Synthetic Customer 0047,Small Business,Retail,APAC,Australia,Partner,2026-02-02,15,Synthetic Team 12,synthetic
+CUST-SYN-0048,Synthetic Customer 0048,Small Business,Financial Services,EMEA,United Kingdom,Direct,2025-05-21,0,Synthetic Team 01,synthetic
+CUST-SYN-0049,Synthetic Customer 0049,Small Business,Retail,APAC,Singapore,Marketplace,2025-12-24,5,Synthetic Team 02,synthetic
+CUST-SYN-0050,Synthetic Customer 0050,Enterprise,Financial Services,EMEA,France,Digital,2025-03-27,10,Synthetic Team 03,synthetic
+CUST-SYN-0051,Synthetic Customer 0051,Midmarket,Retail,North America,Canada,Partner,2025-10-30,15,Synthetic Team 04,synthetic
+CUST-SYN-0052,Synthetic Customer 0052,Midmarket,Financial Services,APAC,New Zealand,Direct,2025-01-02,0,Synthetic Team 05,synthetic
+CUST-SYN-0053,Synthetic Customer 0053,Midmarket,Retail,EMEA,Germany,Marketplace,2025-08-05,5,Synthetic Team 06,synthetic
+CUST-SYN-0054,Synthetic Customer 0054,Small Business,Financial Services,North America,Canada,Digital,2026-03-08,10,Synthetic Team 07,synthetic
+CUST-SYN-0055,Synthetic Customer 0055,Small Business,Retail,APAC,New Zealand,Partner,2025-07-11,15,Synthetic Team 08,synthetic
+CUST-SYN-0056,Synthetic Customer 0056,Small Business,Financial Services,EMEA,Germany,Direct,2026-02-01,0,Synthetic Team 09,synthetic
+CUST-SYN-0057,Synthetic Customer 0057,Small Business,Retail,North America,United States,Marketplace,2025-05-17,5,Synthetic Team 10,synthetic
+CUST-SYN-0058,Synthetic Customer 0058,Small Business,Financial Services,APAC,Australia,Digital,2025-12-20,10,Synthetic Team 11,synthetic
+CUST-SYN-0059,Synthetic Customer 0059,Small Business,Retail,EMEA,United Kingdom,Partner,2025-03-23,15,Synthetic Team 12,synthetic
+CUST-SYN-0060,Synthetic Customer 0060,Enterprise,Financial Services,APAC,Singapore,Direct,2025-10-26,0,Synthetic Team 01,synthetic
+CUST-SYN-0061,Synthetic Customer 0061,Midmarket,Retail,EMEA,France,Marketplace,2025-01-29,5,Synthetic Team 02,synthetic
+CUST-SYN-0062,Synthetic Customer 0062,Midmarket,Financial Services,North America,Canada,Digital,2025-08-01,10,Synthetic Team 03,synthetic
+CUST-SYN-0063,Synthetic Customer 0063,Midmarket,Retail,APAC,Singapore,Partner,2026-03-04,15,Synthetic Team 04,synthetic
+CUST-SYN-0064,Synthetic Customer 0064,Small Business,Financial Services,EMEA,France,Direct,2025-06-13,0,Synthetic Team 05,synthetic
+CUST-SYN-0065,Synthetic Customer 0065,Small Business,Retail,North America,Canada,Marketplace,2026-01-10,5,Synthetic Team 06,synthetic
+CUST-SYN-0066,Synthetic Customer 0066,Small Business,Financial Services,APAC,New Zealand,Digital,2025-05-13,10,Synthetic Team 07,synthetic
+CUST-SYN-0067,Synthetic Customer 0067,Small Business,Retail,EMEA,Germany,Partner,2025-12-16,15,Synthetic Team 08,synthetic
+CUST-SYN-0068,Synthetic Customer 0068,Small Business,Financial Services,North America,United States,Direct,2025-03-19,0,Synthetic Team 09,synthetic
+CUST-SYN-0069,Synthetic Customer 0069,Small Business,Retail,APAC,Australia,Marketplace,2025-10-22,5,Synthetic Team 10,synthetic
+CUST-SYN-0070,Synthetic Customer 0070,Enterprise,Financial Services,EMEA,United Kingdom,Digital,2025-01-25,10,Synthetic Team 11,synthetic
+CUST-SYN-0071,Synthetic Customer 0071,Midmarket,Retail,APAC,Singapore,Partner,2025-08-28,15,Synthetic Team 12,synthetic
+CUST-SYN-0072,Synthetic Customer 0072,Midmarket,Financial Services,APAC,Australia,Direct,2026-03-31,0,Synthetic Team 01,synthetic
+CUST-SYN-0073,Synthetic Customer 0073,Midmarket,Retail,EMEA,United Kingdom,Marketplace,2025-06-10,5,Synthetic Team 02,synthetic
+CUST-SYN-0074,Synthetic Customer 0074,Small Business,Financial Services,APAC,Singapore,Digital,2026-01-06,10,Synthetic Team 03,synthetic
+CUST-SYN-0075,Synthetic Customer 0075,Small Business,Retail,EMEA,France,Partner,2025-04-16,15,Synthetic Team 04,synthetic
+CUST-SYN-0076,Synthetic Customer 0076,Small Business,Financial Services,North America,Canada,Direct,2025-11-19,0,Synthetic Team 05,synthetic
+CUST-SYN-0077,Synthetic Customer 0077,Small Business,Retail,APAC,New Zealand,Marketplace,2025-03-15,5,Synthetic Team 06,synthetic
+CUST-SYN-0078,Synthetic Customer 0078,Small Business,Financial Services,EMEA,Germany,Digital,2025-10-18,10,Synthetic Team 07,synthetic
+CUST-SYN-0079,Synthetic Customer 0079,Small Business,Retail,North America,United States,Partner,2025-01-21,15,Synthetic Team 08,synthetic
+CUST-SYN-0080,Synthetic Customer 0080,Enterprise,Financial Services,APAC,Australia,Direct,2025-08-24,0,Synthetic Team 09,synthetic
+CUST-SYN-0081,Synthetic Customer 0081,Midmarket,Retail,EMEA,Germany,Marketplace,2026-03-27,5,Synthetic Team 10,synthetic
+CUST-SYN-0082,Synthetic Customer 0082,Midmarket,Financial Services,North America,United States,Digital,2025-06-07,10,Synthetic Team 11,synthetic
+CUST-SYN-0083,Synthetic Customer 0083,Midmarket,Retail,APAC,Australia,Partner,2026-01-02,15,Synthetic Team 12,synthetic
+CUST-SYN-0084,Synthetic Customer 0084,Small Business,Financial Services,EMEA,United Kingdom,Direct,2025-04-13,0,Synthetic Team 01,synthetic
+CUST-SYN-0085,Synthetic Customer 0085,Small Business,Retail,APAC,Singapore,Marketplace,2025-11-16,5,Synthetic Team 02,synthetic
+CUST-SYN-0086,Synthetic Customer 0086,Small Business,Financial Services,EMEA,France,Digital,2025-02-07,10,Synthetic Team 03,synthetic
+CUST-SYN-0087,Synthetic Customer 0087,Small Business,Retail,North America,Canada,Partner,2025-09-22,15,Synthetic Team 04,synthetic
+CUST-SYN-0088,Synthetic Customer 0088,Small Business,Financial Services,APAC,New Zealand,Direct,2025-01-17,0,Synthetic Team 05,synthetic
+CUST-SYN-0089,Synthetic Customer 0089,Small Business,Retail,EMEA,Germany,Marketplace,2025-08-20,5,Synthetic Team 06,synthetic
+CUST-SYN-0090,Synthetic Customer 0090,Enterprise,Financial Services,North America,Canada,Digital,2026-03-23,10,Synthetic Team 07,synthetic
+CUST-SYN-0091,Synthetic Customer 0091,Midmarket,Retail,APAC,New Zealand,Partner,2025-06-04,15,Synthetic Team 08,synthetic
+CUST-SYN-0092,Synthetic Customer 0092,Midmarket,Financial Services,EMEA,Germany,Direct,2026-01-29,0,Synthetic Team 09,synthetic
+CUST-SYN-0093,Synthetic Customer 0093,Midmarket,Retail,North America,United States,Marketplace,2025-04-10,5,Synthetic Team 10,synthetic
+CUST-SYN-0094,Synthetic Customer 0094,Small Business,Financial Services,APAC,Australia,Digital,2025-11-13,10,Synthetic Team 11,synthetic
+CUST-SYN-0095,Synthetic Customer 0095,Small Business,Retail,EMEA,United Kingdom,Partner,2025-02-06,15,Synthetic Team 12,synthetic
+CUST-SYN-0096,Synthetic Customer 0096,Small Business,Financial Services,APAC,Singapore,Direct,2025-09-19,0,Synthetic Team 01,synthetic
+CUST-SYN-0097,Synthetic Customer 0097,Small Business,Retail,EMEA,France,Marketplace,2026-04-22,5,Synthetic Team 02,synthetic
+CUST-SYN-0098,Synthetic Customer 0098,Small Business,Financial Services,North America,Canada,Digital,2025-07-16,10,Synthetic Team 03,synthetic
+CUST-SYN-0099,Synthetic Customer 0099,Small Business,Retail,APAC,Singapore,Partner,2026-03-19,15,Synthetic Team 04,synthetic
+CUST-SYN-0100,Synthetic Customer 0100,Enterprise,Financial Services,EMEA,France,Direct,2025-06-01,0,Synthetic Team 05,synthetic
+CUST-SYN-0101,Synthetic Customer 0101,Midmarket,Retail,North America,Canada,Marketplace,2026-01-25,5,Synthetic Team 06,synthetic
+CUST-SYN-0102,Synthetic Customer 0102,Midmarket,Financial Services,APAC,New Zealand,Digital,2025-04-07,10,Synthetic Team 07,synthetic
+CUST-SYN-0103,Synthetic Customer 0103,Midmarket,Retail,EMEA,Germany,Partner,2025-11-10,15,Synthetic Team 08,synthetic
+CUST-SYN-0104,Synthetic Customer 0104,Small Business,Financial Services,North America,United States,Direct,2025-02-05,0,Synthetic Team 09,synthetic
+CUST-SYN-0105,Synthetic Customer 0105,Small Business,Retail,APAC,Australia,Marketplace,2025-09-16,5,Synthetic Team 10,synthetic
+CUST-SYN-0106,Synthetic Customer 0106,Small Business,Financial Services,EMEA,United Kingdom,Digital,2026-04-19,10,Synthetic Team 11,synthetic
+CUST-SYN-0107,Synthetic Customer 0107,Small Business,Retail,APAC,Singapore,Partner,2025-07-12,15,Synthetic Team 12,synthetic
+CUST-SYN-0108,Synthetic Customer 0108,Small Business,Financial Services,APAC,Australia,Direct,2026-02-17,0,Synthetic Team 01,synthetic
+CUST-SYN-0109,Synthetic Customer 0109,Small Business,Retail,EMEA,United Kingdom,Marketplace,2025-05-18,5,Synthetic Team 02,synthetic
+CUST-SYN-0110,Synthetic Customer 0110,Enterprise,Financial Services,APAC,Singapore,Digital,2026-01-21,10,Synthetic Team 03,synthetic
+CUST-SYN-0111,Synthetic Customer 0111,Midmarket,Retail,EMEA,France,Partner,2025-04-04,15,Synthetic Team 04,synthetic
+CUST-SYN-0112,Synthetic Customer 0112,Midmarket,Financial Services,North America,Canada,Direct,2025-11-07,0,Synthetic Team 05,synthetic
+CUST-SYN-0113,Synthetic Customer 0113,Midmarket,Retail,APAC,New Zealand,Marketplace,2025-02-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0114,Synthetic Customer 0114,Small Business,Financial Services,EMEA,Germany,Digital,2025-09-13,10,Synthetic Team 07,synthetic
+CUST-SYN-0115,Synthetic Customer 0115,Small Business,Retail,North America,United States,Partner,2026-04-16,15,Synthetic Team 08,synthetic
+CUST-SYN-0116,Synthetic Customer 0116,Small Business,Financial Services,APAC,Australia,Direct,2025-07-08,0,Synthetic Team 09,synthetic
+CUST-SYN-0117,Synthetic Customer 0117,Small Business,Retail,EMEA,Germany,Marketplace,2026-02-16,5,Synthetic Team 10,synthetic
+CUST-SYN-0118,Synthetic Customer 0118,Small Business,Financial Services,North America,United States,Digital,2025-05-14,10,Synthetic Team 11,synthetic
+CUST-SYN-0119,Synthetic Customer 0119,Small Business,Retail,APAC,Australia,Partner,2025-12-17,15,Synthetic Team 12,synthetic
+CUST-SYN-0120,Synthetic Customer 0120,Enterprise,Financial Services,EMEA,United Kingdom,Direct,2025-03-20,0,Synthetic Team 01,synthetic
+CUST-SYN-0121,Synthetic Customer 0121,Midmarket,Retail,APAC,Singapore,Marketplace,2025-11-04,5,Synthetic Team 02,synthetic
+CUST-SYN-0122,Synthetic Customer 0122,Midmarket,Financial Services,EMEA,France,Digital,2025-02-03,10,Synthetic Team 03,synthetic
+CUST-SYN-0123,Synthetic Customer 0123,Midmarket,Retail,North America,Canada,Partner,2025-09-10,15,Synthetic Team 04,synthetic
+CUST-SYN-0124,Synthetic Customer 0124,Small Business,Financial Services,APAC,New Zealand,Direct,2026-04-13,0,Synthetic Team 05,synthetic
+CUST-SYN-0125,Synthetic Customer 0125,Small Business,Retail,EMEA,Germany,Marketplace,2025-07-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0126,Synthetic Customer 0126,Small Business,Financial Services,North America,Canada,Digital,2026-02-15,10,Synthetic Team 07,synthetic
+CUST-SYN-0127,Synthetic Customer 0127,Small Business,Retail,APAC,New Zealand,Partner,2025-05-10,15,Synthetic Team 08,synthetic
+CUST-SYN-0128,Synthetic Customer 0128,Small Business,Financial Services,EMEA,Germany,Direct,2025-12-13,0,Synthetic Team 09,synthetic
+CUST-SYN-0129,Synthetic Customer 0129,Small Business,Retail,North America,United States,Marketplace,2025-03-16,5,Synthetic Team 10,synthetic
+CUST-SYN-0130,Synthetic Customer 0130,Enterprise,Financial Services,APAC,Australia,Digital,2025-10-19,10,Synthetic Team 11,synthetic
+CUST-SYN-0131,Synthetic Customer 0131,Midmarket,Retail,EMEA,United Kingdom,Partner,2025-01-22,15,Synthetic Team 12,synthetic
+CUST-SYN-0132,Synthetic Customer 0132,Midmarket,Financial Services,APAC,Singapore,Direct,2025-09-07,0,Synthetic Team 01,synthetic
+CUST-SYN-0133,Synthetic Customer 0133,Midmarket,Retail,EMEA,France,Marketplace,2026-04-10,5,Synthetic Team 02,synthetic
+CUST-SYN-0134,Synthetic Customer 0134,Small Business,Financial Services,North America,Canada,Digital,2025-07-31,10,Synthetic Team 03,synthetic
+CUST-SYN-0135,Synthetic Customer 0135,Small Business,Retail,APAC,Singapore,Partner,2026-02-14,15,Synthetic Team 04,synthetic
+CUST-SYN-0136,Synthetic Customer 0136,Small Business,Financial Services,EMEA,France,Direct,2025-05-06,0,Synthetic Team 05,synthetic
+CUST-SYN-0137,Synthetic Customer 0137,Small Business,Retail,North America,Canada,Marketplace,2025-12-09,5,Synthetic Team 06,synthetic
+CUST-SYN-0138,Synthetic Customer 0138,Small Business,Financial Services,APAC,New Zealand,Digital,2025-03-12,10,Synthetic Team 07,synthetic
+CUST-SYN-0139,Synthetic Customer 0139,Small Business,Retail,EMEA,Germany,Partner,2025-10-15,15,Synthetic Team 08,synthetic
+CUST-SYN-0140,Synthetic Customer 0140,Enterprise,Financial Services,North America,United States,Direct,2025-01-18,0,Synthetic Team 09,synthetic
+CUST-SYN-0141,Synthetic Customer 0141,Midmarket,Retail,APAC,Australia,Marketplace,2025-08-21,5,Synthetic Team 10,synthetic
+CUST-SYN-0142,Synthetic Customer 0142,Midmarket,Financial Services,EMEA,United Kingdom,Digital,2026-03-24,10,Synthetic Team 11,synthetic
+CUST-SYN-0143,Synthetic Customer 0143,Midmarket,Retail,APAC,Singapore,Partner,2025-07-27,15,Synthetic Team 12,synthetic
+CUST-SYN-0144,Synthetic Customer 0144,Small Business,Financial Services,APAC,Australia,Direct,2026-02-13,0,Synthetic Team 01,synthetic
+CUST-SYN-0145,Synthetic Customer 0145,Small Business,Retail,EMEA,United Kingdom,Marketplace,2025-05-02,5,Synthetic Team 02,synthetic
+CUST-SYN-0146,Synthetic Customer 0146,Small Business,Financial Services,APAC,Singapore,Digital,2025-12-05,10,Synthetic Team 03,synthetic
+CUST-SYN-0147,Synthetic Customer 0147,Small Business,Retail,EMEA,France,Partner,2025-03-08,15,Synthetic Team 04,synthetic
+CUST-SYN-0148,Synthetic Customer 0148,Small Business,Financial Services,North America,Canada,Direct,2025-10-11,0,Synthetic Team 05,synthetic
+CUST-SYN-0149,Synthetic Customer 0149,Small Business,Retail,APAC,New Zealand,Marketplace,2025-01-14,5,Synthetic Team 06,synthetic
+CUST-SYN-0150,Synthetic Customer 0150,Enterprise,Financial Services,EMEA,Germany,Digital,2025-08-17,10,Synthetic Team 07,synthetic
+CUST-SYN-0151,Synthetic Customer 0151,Midmarket,Retail,North America,United States,Partner,2026-03-20,15,Synthetic Team 08,synthetic
+CUST-SYN-0152,Synthetic Customer 0152,Midmarket,Financial Services,APAC,Australia,Direct,2025-06-07,0,Synthetic Team 09,synthetic
+CUST-SYN-0153,Synthetic Customer 0153,Midmarket,Retail,EMEA,Germany,Marketplace,2026-01-26,5,Synthetic Team 10,synthetic
+CUST-SYN-0154,Synthetic Customer 0154,Small Business,Financial Services,North America,United States,Digital,2025-05-29,10,Synthetic Team 11,synthetic
+CUST-SYN-0155,Synthetic Customer 0155,Small Business,Retail,APAC,Australia,Partner,2025-12-01,15,Synthetic Team 12,synthetic
+CUST-SYN-0156,Synthetic Customer 0156,Small Business,Financial Services,EMEA,United Kingdom,Direct,2025-03-04,0,Synthetic Team 01,synthetic
+CUST-SYN-0157,Synthetic Customer 0157,Small Business,Retail,APAC,Singapore,Marketplace,2025-10-07,5,Synthetic Team 02,synthetic
+CUST-SYN-0158,Synthetic Customer 0158,Small Business,Financial Services,EMEA,France,Digital,2025-01-10,10,Synthetic Team 03,synthetic
+CUST-SYN-0159,Synthetic Customer 0159,Small Business,Retail,North America,Canada,Partner,2025-08-13,15,Synthetic Team 04,synthetic
+CUST-SYN-0160,Synthetic Customer 0160,Enterprise,Financial Services,APAC,New Zealand,Direct,2026-03-16,0,Synthetic Team 05,synthetic
+CUST-SYN-0161,Synthetic Customer 0161,Midmarket,Retail,EMEA,Germany,Marketplace,2025-06-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0162,Synthetic Customer 0162,Midmarket,Financial Services,North America,Canada,Digital,2026-01-22,10,Synthetic Team 07,synthetic
+CUST-SYN-0163,Synthetic Customer 0163,Midmarket,Retail,APAC,New Zealand,Partner,2025-04-10,15,Synthetic Team 08,synthetic
+CUST-SYN-0164,Synthetic Customer 0164,Small Business,Financial Services,EMEA,Germany,Direct,2025-11-13,0,Synthetic Team 09,synthetic
+CUST-SYN-0165,Synthetic Customer 0165,Small Business,Retail,North America,United States,Marketplace,2025-03-31,5,Synthetic Team 10,synthetic
+CUST-SYN-0166,Synthetic Customer 0166,Small Business,Financial Services,APAC,Australia,Digital,2025-10-03,10,Synthetic Team 11,synthetic
+CUST-SYN-0167,Synthetic Customer 0167,Small Business,Retail,EMEA,United Kingdom,Partner,2025-01-06,15,Synthetic Team 12,synthetic
+CUST-SYN-0168,Synthetic Customer 0168,Small Business,Financial Services,APAC,Singapore,Direct,2025-08-09,0,Synthetic Team 01,synthetic
+CUST-SYN-0169,Synthetic Customer 0169,Small Business,Retail,EMEA,France,Marketplace,2026-03-12,5,Synthetic Team 02,synthetic
+CUST-SYN-0170,Synthetic Customer 0170,Enterprise,Financial Services,North America,Canada,Digital,2025-06-01,10,Synthetic Team 03,synthetic
+CUST-SYN-0171,Synthetic Customer 0171,Midmarket,Retail,APAC,Singapore,Partner,2026-01-18,15,Synthetic Team 04,synthetic
+CUST-SYN-0172,Synthetic Customer 0172,Midmarket,Financial Services,EMEA,France,Direct,2025-04-07,0,Synthetic Team 05,synthetic
+CUST-SYN-0173,Synthetic Customer 0173,Midmarket,Retail,North America,Canada,Marketplace,2025-11-10,5,Synthetic Team 06,synthetic
+CUST-SYN-0174,Synthetic Customer 0174,Small Business,Financial Services,APAC,New Zealand,Digital,2025-02-19,10,Synthetic Team 07,synthetic
+CUST-SYN-0175,Synthetic Customer 0175,Small Business,Retail,EMEA,Germany,Partner,2025-09-16,15,Synthetic Team 08,synthetic
+CUST-SYN-0176,Synthetic Customer 0176,Small Business,Financial Services,North America,United States,Direct,2025-01-02,0,Synthetic Team 09,synthetic
+CUST-SYN-0177,Synthetic Customer 0177,Small Business,Retail,APAC,Australia,Marketplace,2025-08-05,5,Synthetic Team 10,synthetic
+CUST-SYN-0178,Synthetic Customer 0178,Small Business,Financial Services,EMEA,United Kingdom,Digital,2026-03-08,10,Synthetic Team 11,synthetic
+CUST-SYN-0179,Synthetic Customer 0179,Small Business,Retail,APAC,Singapore,Partner,2025-06-28,15,Synthetic Team 12,synthetic
+CUST-SYN-0180,Synthetic Customer 0180,Enterprise,Financial Services,APAC,Australia,Direct,2026-01-14,0,Synthetic Team 01,synthetic
+CUST-SYN-0181,Synthetic Customer 0181,Midmarket,Retail,EMEA,United Kingdom,Marketplace,2025-04-04,5,Synthetic Team 02,synthetic
+CUST-SYN-0182,Synthetic Customer 0182,Midmarket,Financial Services,APAC,Singapore,Digital,2025-11-07,10,Synthetic Team 03,synthetic
+CUST-SYN-0183,Synthetic Customer 0183,Midmarket,Retail,EMEA,France,Partner,2025-02-18,15,Synthetic Team 04,synthetic
+CUST-SYN-0184,Synthetic Customer 0184,Small Business,Financial Services,North America,Canada,Direct,2025-09-13,0,Synthetic Team 05,synthetic
+CUST-SYN-0185,Synthetic Customer 0185,Small Business,Retail,APAC,New Zealand,Marketplace,2026-04-16,5,Synthetic Team 06,synthetic
+CUST-SYN-0186,Synthetic Customer 0186,Small Business,Financial Services,EMEA,Germany,Digital,2025-07-01,10,Synthetic Team 07,synthetic
+CUST-SYN-0187,Synthetic Customer 0187,Small Business,Retail,North America,United States,Partner,2026-03-04,15,Synthetic Team 08,synthetic
+CUST-SYN-0188,Synthetic Customer 0188,Small Business,Financial Services,APAC,Australia,Direct,2025-06-25,0,Synthetic Team 09,synthetic
+CUST-SYN-0189,Synthetic Customer 0189,Small Business,Retail,EMEA,Germany,Marketplace,2026-01-10,5,Synthetic Team 10,synthetic
+CUST-SYN-0190,Synthetic Customer 0190,Enterprise,Financial Services,North America,United States,Digital,2025-04-01,10,Synthetic Team 11,synthetic
+CUST-SYN-0191,Synthetic Customer 0191,Midmarket,Retail,APAC,Australia,Partner,2025-11-04,15,Synthetic Team 12,synthetic
+CUST-SYN-0192,Synthetic Customer 0192,Midmarket,Financial Services,EMEA,United Kingdom,Direct,2025-02-17,0,Synthetic Team 01,synthetic
+CUST-SYN-0193,Synthetic Customer 0193,Midmarket,Retail,APAC,Singapore,Marketplace,2025-09-10,5,Synthetic Team 02,synthetic
+CUST-SYN-0194,Synthetic Customer 0194,Small Business,Financial Services,EMEA,France,Digital,2026-04-13,10,Synthetic Team 03,synthetic
+CUST-SYN-0195,Synthetic Customer 0195,Small Business,Retail,North America,Canada,Partner,2025-07-28,15,Synthetic Team 04,synthetic
+CUST-SYN-0196,Synthetic Customer 0196,Small Business,Financial Services,APAC,New Zealand,Direct,2026-02-01,0,Synthetic Team 05,synthetic
+CUST-SYN-0197,Synthetic Customer 0197,Small Business,Retail,EMEA,Germany,Marketplace,2025-05-03,5,Synthetic Team 06,synthetic
+CUST-SYN-0198,Synthetic Customer 0198,Small Business,Financial Services,North America,Canada,Digital,2026-01-06,10,Synthetic Team 07,synthetic
+CUST-SYN-0199,Synthetic Customer 0199,Small Business,Retail,APAC,New Zealand,Partner,2025-04-28,15,Synthetic Team 08,synthetic
+CUST-SYN-0200,Synthetic Customer 0200,Enterprise,Financial Services,EMEA,Germany,Direct,2025-11-01,0,Synthetic Team 09,synthetic
+CUST-SYN-0201,Synthetic Customer 0201,Midmarket,Retail,North America,United States,Marketplace,2025-02-16,5,Synthetic Team 10,synthetic
+CUST-SYN-0202,Synthetic Customer 0202,Midmarket,Financial Services,APAC,Australia,Digital,2025-09-07,10,Synthetic Team 11,synthetic
+CUST-SYN-0203,Synthetic Customer 0203,Midmarket,Retail,EMEA,United Kingdom,Partner,2026-04-10,15,Synthetic Team 12,synthetic
+CUST-SYN-0204,Synthetic Customer 0204,Small Business,Financial Services,APAC,Singapore,Direct,2025-07-24,0,Synthetic Team 01,synthetic
+CUST-SYN-0205,Synthetic Customer 0205,Small Business,Retail,EMEA,France,Marketplace,2026-02-28,5,Synthetic Team 02,synthetic
+CUST-SYN-0206,Synthetic Customer 0206,Small Business,Financial Services,North America,Canada,Digital,2025-05-30,10,Synthetic Team 03,synthetic
+CUST-SYN-0207,Synthetic Customer 0207,Small Business,Retail,APAC,Singapore,Partner,2025-12-02,15,Synthetic Team 04,synthetic
+CUST-SYN-0208,Synthetic Customer 0208,Small Business,Financial Services,EMEA,France,Direct,2025-03-05,0,Synthetic Team 05,synthetic
+CUST-SYN-0209,Synthetic Customer 0209,Small Business,Retail,North America,Canada,Marketplace,2025-11-28,5,Synthetic Team 06,synthetic
+CUST-SYN-0210,Synthetic Customer 0210,Enterprise,Financial Services,APAC,New Zealand,Digital,2025-02-15,10,Synthetic Team 07,synthetic
+CUST-SYN-0211,Synthetic Customer 0211,Midmarket,Retail,EMEA,Germany,Partner,2025-09-04,15,Synthetic Team 08,synthetic
+CUST-SYN-0212,Synthetic Customer 0212,Midmarket,Financial Services,North America,United States,Direct,2026-04-07,0,Synthetic Team 09,synthetic
+CUST-SYN-0213,Synthetic Customer 0213,Midmarket,Retail,APAC,Australia,Marketplace,2025-07-20,5,Synthetic Team 10,synthetic
+CUST-SYN-0214,Synthetic Customer 0214,Small Business,Financial Services,EMEA,United Kingdom,Digital,2026-02-27,10,Synthetic Team 11,synthetic
+CUST-SYN-0215,Synthetic Customer 0215,Small Business,Retail,APAC,Singapore,Partner,2025-05-26,15,Synthetic Team 12,synthetic
+CUST-SYN-0216,Synthetic Customer 0216,Small Business,Financial Services,APAC,Australia,Direct,2025-12-29,0,Synthetic Team 01,synthetic
+CUST-SYN-0217,Synthetic Customer 0217,Small Business,Retail,EMEA,United Kingdom,Marketplace,2025-03-01,5,Synthetic Team 02,synthetic
+CUST-SYN-0218,Synthetic Customer 0218,Small Business,Financial Services,APAC,Singapore,Digital,2025-10-04,10,Synthetic Team 03,synthetic
+CUST-SYN-0219,Synthetic Customer 0219,Small Business,Retail,EMEA,France,Partner,2025-01-07,15,Synthetic Team 04,synthetic
+CUST-SYN-0220,Synthetic Customer 0220,Enterprise,Financial Services,North America,Canada,Direct,2025-09-01,0,Synthetic Team 05,synthetic
+CUST-SYN-0221,Synthetic Customer 0221,Midmarket,Retail,APAC,New Zealand,Marketplace,2026-04-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0222,Synthetic Customer 0222,Midmarket,Financial Services,EMEA,Germany,Digital,2025-07-16,10,Synthetic Team 07,synthetic
+CUST-SYN-0223,Synthetic Customer 0223,Midmarket,Retail,North America,United States,Partner,2026-02-26,15,Synthetic Team 08,synthetic
+CUST-SYN-0224,Synthetic Customer 0224,Small Business,Financial Services,APAC,Australia,Direct,2025-05-22,0,Synthetic Team 09,synthetic
+CUST-SYN-0225,Synthetic Customer 0225,Small Business,Retail,EMEA,Germany,Marketplace,2025-12-25,5,Synthetic Team 10,synthetic
+CUST-SYN-0226,Synthetic Customer 0226,Small Business,Financial Services,North America,United States,Digital,2025-03-28,10,Synthetic Team 11,synthetic
+CUST-SYN-0227,Synthetic Customer 0227,Small Business,Retail,APAC,Australia,Partner,2025-10-31,15,Synthetic Team 12,synthetic
+CUST-SYN-0228,Synthetic Customer 0228,Small Business,Financial Services,EMEA,United Kingdom,Direct,2025-01-03,0,Synthetic Team 01,synthetic
+CUST-SYN-0229,Synthetic Customer 0229,Small Business,Retail,APAC,Singapore,Marketplace,2025-08-06,5,Synthetic Team 02,synthetic
+CUST-SYN-0230,Synthetic Customer 0230,Enterprise,Financial Services,EMEA,France,Digital,2026-03-09,10,Synthetic Team 03,synthetic
+CUST-SYN-0231,Synthetic Customer 0231,Midmarket,Retail,North America,Canada,Partner,2025-07-12,15,Synthetic Team 04,synthetic
+CUST-SYN-0232,Synthetic Customer 0232,Midmarket,Financial Services,APAC,New Zealand,Direct,2026-02-25,0,Synthetic Team 05,synthetic
+CUST-SYN-0233,Synthetic Customer 0233,Midmarket,Retail,EMEA,Germany,Marketplace,2025-05-18,5,Synthetic Team 06,synthetic
+CUST-SYN-0234,Synthetic Customer 0234,Small Business,Financial Services,North America,Canada,Digital,2025-12-21,10,Synthetic Team 07,synthetic
+CUST-SYN-0235,Synthetic Customer 0235,Small Business,Retail,APAC,New Zealand,Partner,2025-03-24,15,Synthetic Team 08,synthetic
+CUST-SYN-0236,Synthetic Customer 0236,Small Business,Financial Services,EMEA,Germany,Direct,2025-10-27,0,Synthetic Team 09,synthetic
+CUST-SYN-0237,Synthetic Customer 0237,Small Business,Retail,North America,United States,Marketplace,2025-01-30,5,Synthetic Team 10,synthetic
+CUST-SYN-0238,Synthetic Customer 0238,Small Business,Financial Services,APAC,Australia,Digital,2025-08-02,10,Synthetic Team 11,synthetic
+CUST-SYN-0239,Synthetic Customer 0239,Small Business,Retail,EMEA,United Kingdom,Partner,2026-03-05,15,Synthetic Team 12,synthetic
+CUST-SYN-0240,Synthetic Customer 0240,Enterprise,Financial Services,APAC,Singapore,Direct,2025-06-01,0,Synthetic Team 01,synthetic
+CUST-SYN-0241,Synthetic Customer 0241,Midmarket,Retail,EMEA,France,Marketplace,2026-01-11,5,Synthetic Team 02,synthetic
+CUST-SYN-0242,Synthetic Customer 0242,Midmarket,Financial Services,North America,Canada,Digital,2025-05-14,10,Synthetic Team 03,synthetic
+CUST-SYN-0243,Synthetic Customer 0243,Midmarket,Retail,APAC,Singapore,Partner,2025-12-17,15,Synthetic Team 04,synthetic
+CUST-SYN-0244,Synthetic Customer 0244,Small Business,Financial Services,EMEA,France,Direct,2025-03-20,0,Synthetic Team 05,synthetic
+CUST-SYN-0245,Synthetic Customer 0245,Small Business,Retail,North America,Canada,Marketplace,2025-10-23,5,Synthetic Team 06,synthetic
+CUST-SYN-0246,Synthetic Customer 0246,Small Business,Financial Services,APAC,New Zealand,Digital,2025-01-26,10,Synthetic Team 07,synthetic
+CUST-SYN-0247,Synthetic Customer 0247,Small Business,Retail,EMEA,Germany,Partner,2025-08-29,15,Synthetic Team 08,synthetic
+CUST-SYN-0248,Synthetic Customer 0248,Small Business,Financial Services,North America,United States,Direct,2026-03-01,0,Synthetic Team 09,synthetic
+CUST-SYN-0249,Synthetic Customer 0249,Small Business,Retail,APAC,Australia,Marketplace,2025-06-28,5,Synthetic Team 10,synthetic
+CUST-SYN-0250,Synthetic Customer 0250,Enterprise,Financial Services,EMEA,United Kingdom,Digital,2026-01-07,10,Synthetic Team 11,synthetic
+CUST-SYN-0251,Synthetic Customer 0251,Midmarket,Retail,APAC,Singapore,Partner,2025-04-04,15,Synthetic Team 12,synthetic
+CUST-SYN-0252,Synthetic Customer 0252,Midmarket,Financial Services,APAC,Australia,Direct,2025-11-07,0,Synthetic Team 01,synthetic
+CUST-SYN-0253,Synthetic Customer 0253,Midmarket,Retail,EMEA,United Kingdom,Marketplace,2025-03-16,5,Synthetic Team 02,synthetic
+CUST-SYN-0254,Synthetic Customer 0254,Small Business,Financial Services,APAC,Singapore,Digital,2025-10-19,10,Synthetic Team 03,synthetic
+CUST-SYN-0255,Synthetic Customer 0255,Small Business,Retail,EMEA,France,Partner,2025-01-22,15,Synthetic Team 04,synthetic
+CUST-SYN-0256,Synthetic Customer 0256,Small Business,Financial Services,North America,Canada,Direct,2025-08-25,0,Synthetic Team 05,synthetic
+CUST-SYN-0257,Synthetic Customer 0257,Small Business,Retail,APAC,New Zealand,Marketplace,2026-03-28,5,Synthetic Team 06,synthetic
+CUST-SYN-0258,Synthetic Customer 0258,Small Business,Financial Services,EMEA,Germany,Digital,2025-06-25,10,Synthetic Team 07,synthetic
+CUST-SYN-0259,Synthetic Customer 0259,Small Business,Retail,North America,United States,Partner,2026-01-03,15,Synthetic Team 08,synthetic
+CUST-SYN-0260,Synthetic Customer 0260,Enterprise,Financial Services,APAC,Australia,Direct,2025-04-01,0,Synthetic Team 09,synthetic
+CUST-SYN-0261,Synthetic Customer 0261,Midmarket,Retail,EMEA,Germany,Marketplace,2025-11-04,5,Synthetic Team 10,synthetic
+CUST-SYN-0262,Synthetic Customer 0262,Midmarket,Financial Services,North America,United States,Digital,2025-02-03,10,Synthetic Team 11,synthetic
+CUST-SYN-0263,Synthetic Customer 0263,Midmarket,Retail,APAC,Australia,Partner,2025-09-10,15,Synthetic Team 12,synthetic
+CUST-SYN-0264,Synthetic Customer 0264,Small Business,Financial Services,EMEA,United Kingdom,Direct,2025-01-18,0,Synthetic Team 01,synthetic
+CUST-SYN-0265,Synthetic Customer 0265,Small Business,Retail,APAC,Singapore,Marketplace,2025-08-21,5,Synthetic Team 02,synthetic
+CUST-SYN-0266,Synthetic Customer 0266,Small Business,Financial Services,EMEA,France,Digital,2026-03-24,10,Synthetic Team 03,synthetic
+CUST-SYN-0267,Synthetic Customer 0267,Small Business,Retail,North America,Canada,Partner,2025-06-22,15,Synthetic Team 04,synthetic
+CUST-SYN-0268,Synthetic Customer 0268,Small Business,Financial Services,APAC,New Zealand,Direct,2026-01-30,0,Synthetic Team 05,synthetic
+CUST-SYN-0269,Synthetic Customer 0269,Small Business,Retail,EMEA,Germany,Marketplace,2025-04-28,5,Synthetic Team 06,synthetic
+CUST-SYN-0270,Synthetic Customer 0270,Enterprise,Financial Services,North America,Canada,Digital,2025-11-01,10,Synthetic Team 07,synthetic
+CUST-SYN-0271,Synthetic Customer 0271,Midmarket,Retail,APAC,New Zealand,Partner,2025-02-02,15,Synthetic Team 08,synthetic
+CUST-SYN-0272,Synthetic Customer 0272,Midmarket,Financial Services,EMEA,Germany,Direct,2025-09-07,0,Synthetic Team 09,synthetic
+CUST-SYN-0273,Synthetic Customer 0273,Midmarket,Retail,North America,United States,Marketplace,2026-04-10,5,Synthetic Team 10,synthetic
+CUST-SYN-0274,Synthetic Customer 0274,Small Business,Financial Services,APAC,Australia,Digital,2025-07-17,10,Synthetic Team 11,synthetic
+CUST-SYN-0275,Synthetic Customer 0275,Small Business,Retail,EMEA,United Kingdom,Partner,2026-03-20,15,Synthetic Team 12,synthetic
+CUST-SYN-0276,Synthetic Customer 0276,Small Business,Financial Services,APAC,Singapore,Direct,2025-06-19,0,Synthetic Team 01,synthetic
+CUST-SYN-0277,Synthetic Customer 0277,Small Business,Retail,EMEA,France,Marketplace,2026-01-26,5,Synthetic Team 02,synthetic
+CUST-SYN-0278,Synthetic Customer 0278,Small Business,Financial Services,North America,Canada,Digital,2025-04-25,10,Synthetic Team 03,synthetic
+CUST-SYN-0279,Synthetic Customer 0279,Small Business,Retail,APAC,Singapore,Partner,2025-11-28,15,Synthetic Team 04,synthetic
+CUST-SYN-0280,Synthetic Customer 0280,Enterprise,Financial Services,EMEA,France,Direct,2025-02-01,0,Synthetic Team 05,synthetic
+CUST-SYN-0281,Synthetic Customer 0281,Midmarket,Retail,North America,Canada,Marketplace,2025-09-04,5,Synthetic Team 06,synthetic
+CUST-SYN-0282,Synthetic Customer 0282,Midmarket,Financial Services,APAC,New Zealand,Digital,2026-04-07,10,Synthetic Team 07,synthetic
+CUST-SYN-0283,Synthetic Customer 0283,Midmarket,Retail,EMEA,Germany,Partner,2025-07-13,15,Synthetic Team 08,synthetic
+CUST-SYN-0284,Synthetic Customer 0284,Small Business,Financial Services,North America,United States,Direct,2026-02-13,0,Synthetic Team 09,synthetic
+CUST-SYN-0285,Synthetic Customer 0285,Small Business,Retail,APAC,Australia,Marketplace,2025-05-19,5,Synthetic Team 10,synthetic
+CUST-SYN-0286,Synthetic Customer 0286,Small Business,Financial Services,EMEA,United Kingdom,Digital,2026-01-22,10,Synthetic Team 11,synthetic
+CUST-SYN-0287,Synthetic Customer 0287,Small Business,Retail,APAC,Singapore,Partner,2025-04-22,15,Synthetic Team 12,synthetic
+CUST-SYN-0288,Synthetic Customer 0288,Small Business,Financial Services,APAC,Australia,Direct,2025-11-25,0,Synthetic Team 01,synthetic
+CUST-SYN-0289,Synthetic Customer 0289,Small Business,Retail,EMEA,United Kingdom,Marketplace,2025-02-28,5,Synthetic Team 02,synthetic
+CUST-SYN-0290,Synthetic Customer 0290,Enterprise,Financial Services,APAC,Singapore,Digital,2025-09-01,10,Synthetic Team 03,synthetic
+CUST-SYN-0291,Synthetic Customer 0291,Midmarket,Retail,EMEA,France,Partner,2026-04-04,15,Synthetic Team 04,synthetic
+CUST-SYN-0292,Synthetic Customer 0292,Midmarket,Financial Services,North America,Canada,Direct,2025-07-09,0,Synthetic Team 05,synthetic
+CUST-SYN-0293,Synthetic Customer 0293,Midmarket,Retail,APAC,New Zealand,Marketplace,2026-02-12,5,Synthetic Team 06,synthetic
+CUST-SYN-0294,Synthetic Customer 0294,Small Business,Financial Services,EMEA,Germany,Digital,2025-05-15,10,Synthetic Team 07,synthetic
+CUST-SYN-0295,Synthetic Customer 0295,Small Business,Retail,North America,United States,Partner,2025-12-18,15,Synthetic Team 08,synthetic
+CUST-SYN-0296,Synthetic Customer 0296,Small Business,Financial Services,APAC,Australia,Direct,2025-03-21,0,Synthetic Team 09,synthetic
+CUST-SYN-0297,Synthetic Customer 0297,Small Business,Retail,EMEA,Germany,Marketplace,2025-11-22,5,Synthetic Team 10,synthetic
+CUST-SYN-0298,Synthetic Customer 0298,Small Business,Financial Services,North America,United States,Digital,2025-02-27,10,Synthetic Team 11,synthetic
+CUST-SYN-0299,Synthetic Customer 0299,Small Business,Retail,APAC,Australia,Partner,2025-09-28,15,Synthetic Team 12,synthetic
+CUST-SYN-0300,Synthetic Customer 0300,Enterprise,Financial Services,EMEA,United Kingdom,Direct,2026-04-01,0,Synthetic Team 01,synthetic
