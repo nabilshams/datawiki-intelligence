@@ -49,7 +49,7 @@ def test_checksum_normalizes_line_endings() -> None:
     assert content_checksum("alpha\r\nbeta\r\n") == content_checksum("alpha\nbeta")
 
 
-def test_resolve_okf_bundle_absolute_and_directory_links() -> None:
+def test_resolve_declared_wiki_root_absolute_and_directory_links() -> None:
     source = "samples/wiki/metrics/active-subscriber.md"
 
     assert (
@@ -98,14 +98,12 @@ Synthetic definition.
     assert definition.sensitivity == "synthetic-label"
 
 
-def test_parser_preserves_structured_okf_metadata() -> None:
+def test_parser_preserves_arbitrary_structured_metadata() -> None:
     content = """---
 type: Metric
 tags: [subscriptions, synthetic]
-generated:
-  by: process:datawiki-okf-generator
-  at: 2026-08-23T00:00:00Z
-sources:
+source_system: {kind: customer-wiki-export, at: 2026-08-23T00:00:00Z}
+references:
   - id: semantic-contract
     resource: /references/semantic-model.md
 ---
@@ -134,10 +132,10 @@ Synthetic definition.
 
     assert definition.metadata["type"] == "Metric"
     assert definition.metadata["tags"] == ["subscriptions", "synthetic"]
-    assert definition.metadata["generated"] == {
-        "by": "process:datawiki-okf-generator",
+    assert definition.metadata["source_system"] == {
+        "kind": "customer-wiki-export",
         "at": "2026-08-23T00:00:00Z",
     }
-    assert definition.metadata["sources"] == [
+    assert definition.metadata["references"] == [
         {"id": "semantic-contract", "resource": "/references/semantic-model.md"}
     ]

@@ -5,5 +5,5 @@
     "cases": 12,
     "top_1_source_accuracy": 1.0
   },
-  "scope": "Synthetic OKF v0.2 local retrieval only; no production quality claim"
+  "scope": "Synthetic customer-wiki local retrieval only; no production quality claim"
 }

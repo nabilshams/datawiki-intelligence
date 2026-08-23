@@ -1,3 +1,13 @@
+---
+type: Navigation
+title: Tables
+description: Navigation for Tables.
+tags: [navigation, synthetic]
+content_type: navigation
+business_domain: subscriptions
+classification: internal
+data_classification: synthetic
+---
 # Tables
 
 * [Customer Dimension](dim_customer.md) - Synthetic customer account attributes for governed analytics filtering.

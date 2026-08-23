@@ -1,3 +1,13 @@
+---
+type: Navigation
+title: Metrics
+description: Navigation for Metrics.
+tags: [navigation, synthetic]
+content_type: navigation
+business_domain: subscriptions
+classification: internal
+data_classification: synthetic
+---
 # Metrics
 
 * [Active Subscribers](active-subscriber.md) - Distinct synthetic customer records with an Enabled subscription in the selected reporting-period snapshot.

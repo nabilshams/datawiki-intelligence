@@ -7,9 +7,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "samples" / "wiki"
 DATA = ROOT / "fabric" / "handoff" / "data"
-GENERATED_AT = "2026-08-23T00:00:00Z"
-ACTOR = "process:datawiki-okf-generator"
-SOURCE = "/references/fabric-handoff.md"
 
 
 @dataclass(frozen=True)
@@ -300,23 +297,27 @@ TYPE_MAP = {
 }
 
 
-def frontmatter(concept_type: str, title: str, description: str, tags: list[str]) -> str:
+def frontmatter(
+    concept_type: str,
+    title: str,
+    description: str,
+    tags: list[str],
+    content_type: str = "knowledge",
+    *,
+    wiki_root: bool = False,
+) -> str:
     tag_text = ", ".join(tags)
+    root_text = "wiki_root: true\n" if wiki_root else ""
     return f"""---
 type: {concept_type}
 title: {title}
 description: {description}
 tags: [{tag_text}]
-status: draft
-generated: {{ by: {ACTOR}, at: {GENERATED_AT} }}
-verified: {{ by: process:validate-assets, at: {GENERATED_AT} }}
-sources:
-  - id: fabric-handoff
-    resource: {SOURCE}
-    title: Synthetic Fabric execution handoff
+content_type: {content_type}
+business_domain: subscriptions
 classification: internal
 data_classification: synthetic
----
+{root_text}---
 """
 
 
@@ -343,7 +344,7 @@ def table_doc(name: str, concept: TableConcept) -> str:
         )
         or "This dimension is reached from fact-table foreign keys."
     )
-    return f"""{frontmatter("Microsoft Fabric Lakehouse Table", concept.title, concept.description, ["fabric", "table", "synthetic"])}
+    return f"""{frontmatter("Microsoft Fabric Lakehouse Table", concept.title, concept.description, ["fabric", "table", "synthetic"], "table")}
 +# {concept.title}
 +
 +## Grain
@@ -368,7 +369,7 @@ Every row is classified `synthetic`. Use this table only through approved relati
 
 
 def metric_doc(metric: MetricConcept) -> str:
-    return f"""{frontmatter("Metric", metric.title, metric.definition, ["fabric", "metric", "synthetic"])}
+    return f"""{frontmatter("Metric", metric.title, metric.definition, ["fabric", "metric", "synthetic"], "metric_definition")}
 # {metric.title}
 
 ## Definition
@@ -392,7 +393,14 @@ linked dimensions. Its display format is {metric.format}.
 
 
 def index(title: str, entries: list[tuple[str, str, str]], root: bool = False) -> str:
-    prefix = '---\nokf_version: "0.2"\n---\n' if root else ""
+    prefix = frontmatter(
+        "Navigation",
+        title,
+        f"Navigation for {title}.",
+        ["navigation", "synthetic"],
+        "navigation",
+        wiki_root=root,
+    )
     lines = [f"# {title}", ""]
     lines.extend(f"* [{name}]({path}) - {description}" for name, path, description in entries)
     return prefix + "\n".join(lines) + "\n"
@@ -404,19 +412,20 @@ def main() -> None:
 
     write(
         BUNDLE / "README.md",
-        f"""{frontmatter("Reference", "Synthetic DataWiki OKF Bundle", "Navigation and scope for the synthetic DataWiki OKF bundle.", ["okf", "synthetic"])}
-# Synthetic DataWiki OKF Bundle
+        f"""{frontmatter("Reference", "Synthetic DataWiki", "Scope and usage for the synthetic customer-style wiki fixture.", ["wiki", "synthetic"], "reference")}
+    # Synthetic DataWiki
 
-This directory is an Open Knowledge Format v0.2 bundle for the comprehensive synthetic Fabric
-analytics model. Begin with the [bundle index](index.md) or the
+    This directory demonstrates the customer knowledge-wiki pattern for the comprehensive synthetic
+    Fabric analytics model. Begin with the [wiki index](index.md) or the
 [subscription analytics dataset](datasets/subscription-analytics.md).
 
-It is test-only and contains no customer data or production business definitions.
+    It is test-only, contains no customer data or production business definitions, and does not require
+    customers to adopt this directory structure or frontmatter schema.
 """,
     )
     write(
         BUNDLE / "datasets" / "subscription-analytics.md",
-        f"""{frontmatter("Microsoft Fabric Lakehouse Dataset", "Synthetic Subscription Analytics", "Comprehensive synthetic SaaS analytics dataset for DataWiki integration testing.", ["fabric", "dataset", "subscriptions", "synthetic"])}
+        f"""{frontmatter("Microsoft Fabric Lakehouse Dataset", "Synthetic Subscription Analytics", "Comprehensive synthetic SaaS analytics dataset for DataWiki integration testing.", ["fabric", "dataset", "subscriptions", "synthetic"], "dataset")}
 # Synthetic Subscription Analytics
 
 ## Scope
@@ -441,7 +450,7 @@ snapshots and lifecycle events, product usage, and support cases.
 
     write(
         BUNDLE / "caveats" / "tracking.md",
-        f"""{frontmatter("Data Quality Caveat", "Synthetic Tracking and Interpretation Caveats", "Shared limitations for the synthetic subscription analytics model.", ["caveat", "synthetic"])}
+        f"""{frontmatter("Data Quality Caveat", "Synthetic Tracking and Interpretation Caveats", "Shared limitations for the synthetic subscription analytics model.", ["caveat", "synthetic"], "guidance")}
 # Synthetic Tracking and Interpretation Caveats
 
 ## Delayed events
@@ -462,7 +471,7 @@ attribute or event caused a metric to change.
     )
     write(
         BUNDLE / "references" / "fabric-handoff.md",
-        f"""{frontmatter("Reference", "Synthetic Fabric Execution Handoff", "Repository assets that generate and validate the synthetic Fabric model.", ["fabric", "provenance", "synthetic"])}
+        f"""{frontmatter("Reference", "Synthetic Fabric Execution Handoff", "Repository assets that generate and validate the synthetic Fabric model.", ["fabric", "provenance", "synthetic"], "reference")}
 # Synthetic Fabric Execution Handoff
 
 ## Authoritative repository assets
@@ -547,14 +556,15 @@ attribute or event caused a metric to change.
     )
     write(
         BUNDLE / "log.md",
-        """# DataWiki Update Log
+        f"""{frontmatter("Change Log", "DataWiki Update Log", "History of changes to the synthetic wiki fixture.", ["history", "synthetic"], "change_log")}
+# DataWiki Update Log
 
 ## 2026-08-23
-* **Migration**: Replaced the prose-only sample with a generated Open Knowledge Format v0.2 bundle.
-* **Expansion**: Added dataset, table, metric, caveat, and provenance concepts for the comprehensive synthetic Fabric model.
+* **Expansion**: Added dataset, table, metric, caveat, and reference pages for the comprehensive
+    synthetic Fabric model.
 """,
     )
-    print(f"Generated {sum(1 for _ in BUNDLE.rglob('*.md'))} OKF markdown files")
+    print(f"Generated {sum(1 for _ in BUNDLE.rglob('*.md'))} synthetic wiki files")
 
 
 if __name__ == "__main__":

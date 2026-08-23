@@ -3,13 +3,8 @@ type: Microsoft Fabric Lakehouse Dataset
 title: Synthetic Subscription Analytics
 description: Comprehensive synthetic SaaS analytics dataset for DataWiki integration testing.
 tags: [fabric, dataset, subscriptions, synthetic]
-status: draft
-generated: { by: process:datawiki-okf-generator, at: 2026-08-23T00:00:00Z }
-verified: { by: process:validate-assets, at: 2026-08-23T00:00:00Z }
-sources:
-  - id: fabric-handoff
-    resource: /references/fabric-handoff.md
-    title: Synthetic Fabric execution handoff
+content_type: dataset
+business_domain: subscriptions
 classification: internal
 data_classification: synthetic
 ---

@@ -136,3 +136,55 @@ async def test_retrieval_enforces_classification_allowlist(tmp_path: Path) -> No
 
     assert evidence.citations == []
     assert evidence.kind.value == "limitation"
+
+
+@pytest.mark.asyncio
+async def test_plain_customer_markdown_requires_no_frontmatter(tmp_path: Path) -> None:
+    snapshot = _snapshot(
+        "commit-1",
+        {
+            "customer-wiki/definitions/subscriber.md": (
+                "# Subscriber glossary\n\n## Renewal window\n\n"
+                "The renewal window is thirty synthetic days."
+            )
+        },
+    )
+    index = LocalKnowledgeIndex(tmp_path / "index.json")
+    await KnowledgeIngestionService(
+        SyntheticRepositoryProvider(snapshot),
+        index,
+        dead_letter_path=tmp_path / "dead-letter.jsonl",
+    ).ingest()
+
+    evidence = await KnowledgeRetrievalService(index).answer("What is the renewal window?")
+
+    assert evidence.citations[0].source_path == "customer-wiki/definitions/subscriber.md"
+    assert evidence.citations[0].section == "Renewal window"
+
+
+@pytest.mark.asyncio
+async def test_index_filename_is_searchable_unless_labeled_navigation(tmp_path: Path) -> None:
+    snapshot = _snapshot(
+        "commit-1",
+        {
+            "customer-wiki/index.md": (
+                "# Customer terminology\n\n## Retention cohort\n\n"
+                "A retention cohort is a synthetic monthly group."
+            ),
+            "customer-wiki/navigation.md": (
+                "---\ncontent_type: navigation\n---\n# Navigation\n\n"
+                "Retention cohort navigation only."
+            ),
+        },
+    )
+    index = LocalKnowledgeIndex(tmp_path / "index.json")
+    await KnowledgeIngestionService(
+        SyntheticRepositoryProvider(snapshot),
+        index,
+        dead_letter_path=tmp_path / "dead-letter.jsonl",
+    ).ingest()
+
+    results = KnowledgeRetrievalService(index).search("Define retention cohort")
+
+    assert results[0].source_path == "customer-wiki/index.md"
+    assert all(result.source_path != "customer-wiki/navigation.md" for result in results)

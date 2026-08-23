@@ -1,7 +1,6 @@
 import math
 import re
 from collections import Counter
-from pathlib import PurePosixPath
 
 from datawiki_intelligence.contracts import Citation, Evidence, EvidenceKind
 from datawiki_intelligence.knowledge.index import LocalKnowledgeIndex
@@ -62,7 +61,7 @@ class KnowledgeRetrievalService:
             section
             for section in state.sections
             if section.classification in self._allowed_classifications
-            and PurePosixPath(section.source_path).name not in {"index.md", "log.md"}
+            and section.content_type not in {"navigation", "change_log"}
         ]
         document_frequency: Counter[str] = Counter()
         section_tokens: list[Counter[str]] = []

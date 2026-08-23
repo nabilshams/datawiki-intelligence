@@ -3,13 +3,8 @@ type: Metric
 title: New Subscribers
 description: Distinct customers with Activated or Reactivated lifecycle events in the selected reporting period.
 tags: [fabric, metric, synthetic]
-status: draft
-generated: { by: process:datawiki-okf-generator, at: 2026-08-23T00:00:00Z }
-verified: { by: process:validate-assets, at: 2026-08-23T00:00:00Z }
-sources:
-  - id: fabric-handoff
-    resource: /references/fabric-handoff.md
-    title: Synthetic Fabric execution handoff
+content_type: metric_definition
+business_domain: subscriptions
 classification: internal
 data_classification: synthetic
 ---

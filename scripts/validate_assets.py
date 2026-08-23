@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from validate_fabric_handoff import main as validate_fabric_handoff
-from validate_okf_bundle import main as validate_okf_bundle
+from validate_synthetic_wiki import main as validate_synthetic_wiki
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +16,7 @@ def main() -> None:
         ROOT / "docs/operations/wiki-ingestion.md",
         ROOT / "docs/operations/wiki-improvement-review.md",
         ROOT / "docs/phase-2-completion.md",
-        ROOT / "docs/decisions/0005-open-knowledge-format.md",
+        ROOT / "docs/decisions/0005-customer-wiki-knowledge-pattern.md",
         ROOT / "evaluations/datasets/wiki-retrieval-v1.jsonl",
         ROOT / "evaluations/reports/wiki-retrieval-phase2.json",
         ROOT / "agents/foundry-orchestrator/instructions.md",
@@ -28,9 +28,9 @@ def main() -> None:
         ROOT / "scripts/build_acr.ps1",
         ROOT / "scripts/setup_foundry_iq.py",
         ROOT / "scripts/generate_fabric_synthetic_data.py",
-        ROOT / "scripts/generate_okf_bundle.py",
+        ROOT / "scripts/generate_synthetic_wiki.py",
         ROOT / "scripts/validate_fabric_handoff.py",
-        ROOT / "scripts/validate_okf_bundle.py",
+        ROOT / "scripts/validate_synthetic_wiki.py",
         ROOT / "fabric/handoff/README.md",
         ROOT / "fabric/handoff/data/dim_customer.csv",
         ROOT / "fabric/handoff/data/dim_plan.csv",
@@ -84,7 +84,7 @@ def main() -> None:
         )
 
     validate_fabric_handoff()
-    validate_okf_bundle()
+    validate_synthetic_wiki()
 
 
 if __name__ == "__main__":

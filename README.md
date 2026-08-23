@@ -58,11 +58,13 @@ Copy `.env.example` to `.env` and supply only values for resources that exist in
 
 ## Repository ingestion
 
-DataWiki content is an Open Knowledge Format v0.2 bundle: linked Markdown concepts with YAML
-frontmatter for type, provenance, trust, lifecycle, authorization classification, and tags. Local
-mode ingests the clearly labelled synthetic bundle under `samples/wiki`. For a real repository,
-set `DATAWIKI_REPOSITORY_PROVIDER` to `github` or `bitbucket`, provide the HTTPS authoritative
-repository URL, branch, and path filter. Public GitHub repositories require no token.
+DataWiki ingests the customer's existing Markdown wiki as the contextual knowledge layer around
+governed data. Plain Markdown is valid; arbitrary YAML frontmatter and normal Markdown links are
+preserved when present. No OKF conversion, prescribed taxonomy, or fixed directory structure is
+required. Local mode ingests the clearly labelled synthetic customer-style wiki under
+`samples/wiki`. For a real repository, set `DATAWIKI_REPOSITORY_PROVIDER` to `github` or
+`bitbucket`, provide the HTTPS authoritative repository URL, branch, and path filter. Public GitHub
+repositories require no token.
 For a private repository, supply a short-lived token through the deployment secret store. The
 provider origin is validated and configured tokens are redacted by the settings contract.
 
@@ -71,11 +73,11 @@ front matter, and checksums. It detects additions, updates, deletions, renames, 
 broken internal file/section links, and failed items. See
 [wiki ingestion operations](docs/operations/wiki-ingestion.md).
 
-Generate and validate the synthetic OKF bundle with:
+Generate and validate the synthetic wiki fixture with:
 
 ```powershell
-.venv\Scripts\python scripts\generate_okf_bundle.py
-.venv\Scripts\python scripts\validate_okf_bundle.py
+.venv\Scripts\python scripts\generate_synthetic_wiki.py
+.venv\Scripts\python scripts\validate_synthetic_wiki.py
 ```
 
 Run the measured synthetic retrieval evaluation with:
@@ -84,7 +86,8 @@ Run the measured synthetic retrieval evaluation with:
 .venv\Scripts\python evaluations\runners\wiki_retrieval.py
 ```
 
-The current report covers 12 synthetic OKF retrieval cases and is not a production quality claim.
+The current report covers 12 synthetic customer-wiki retrieval cases and is not a production
+quality claim.
 
 Run the Foundry prompt-agent evaluation with:
 

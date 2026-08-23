@@ -3,13 +3,8 @@ type: Microsoft Fabric Lakehouse Table
 title: Support Case Fact
 description: Synthetic resolved support cases with service and satisfaction attributes.
 tags: [fabric, table, synthetic]
-status: draft
-generated: { by: process:datawiki-okf-generator, at: 2026-08-23T00:00:00Z }
-verified: { by: process:validate-assets, at: 2026-08-23T00:00:00Z }
-sources:
-  - id: fabric-handoff
-    resource: /references/fabric-handoff.md
-    title: Synthetic Fabric execution handoff
+content_type: table
+business_domain: subscriptions
 classification: internal
 data_classification: synthetic
 ---

@@ -116,7 +116,7 @@ def _broken_links(sections: list[KnowledgeSection], known_paths: set[str]) -> li
         str(PurePosixPath(section.source_path).parent)
         for section in sections
         if section.source_path.endswith("/index.md")
-        and section.metadata.get("okf_version") is not None
+        and section.metadata.get("wiki_root") is True
     }
     for section in sections:
         bundle_root = next(

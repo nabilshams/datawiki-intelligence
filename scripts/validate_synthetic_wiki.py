@@ -1,5 +1,4 @@
 import re
-from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -7,7 +6,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / "samples" / "wiki"
-RESERVED = {"index.md", "log.md"}
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 DATE_HEADING_PATTERN = re.compile(r"^## \d{4}-\d{2}-\d{2}$")
 
@@ -38,20 +36,6 @@ def frontmatter(path: Path) -> tuple[dict[str, Any], str]:
     return parsed, content[boundary + 5 :]
 
 
-def timestamp_is_valid(value: object) -> bool:
-    if isinstance(value, datetime):
-        return value.tzinfo is not None
-    if isinstance(value, date):
-        return False
-    if not isinstance(value, str):
-        return False
-    try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError:
-        return False
-    return parsed.tzinfo is not None
-
-
 def resolve_link(source: Path, target: str) -> Path | None:
     path_part = target.split("#", maxsplit=1)[0]
     if not path_part or path_part.startswith(("http://", "https://", "mailto:", "tel:")):
@@ -65,7 +49,7 @@ def resolve_link(source: Path, target: str) -> Path | None:
     return resolved.resolve()
 
 
-def validate_concept(path: Path) -> None:
+def validate_page(path: Path) -> dict[str, Any]:
     metadata, body = frontmatter(path)
     concept_type = metadata.get("type")
     require(
@@ -79,44 +63,27 @@ def validate_concept(path: Path) -> None:
     )
     require(
         metadata.get("data_classification") == "synthetic",
-        f"Concept is not marked as synthetic: {path}",
+        f"Page is not marked as synthetic: {path}",
     )
-    require(metadata.get("status") in {"draft", "stable", "deprecated"}, f"Invalid status: {path}")
-    generated = metadata.get("generated")
-    require(isinstance(generated, dict), f"Concept lacks generated metadata: {path}")
-    if not isinstance(generated, dict):
-        raise AssertionError("Generated metadata type guard failed")
-    require(isinstance(generated.get("by"), str), f"Concept generator actor is invalid: {path}")
-    require(timestamp_is_valid(generated.get("at")), f"Concept generated.at is invalid: {path}")
-    verified = metadata.get("verified")
-    require(isinstance(verified, dict | list), f"Concept verification is invalid: {path}")
-    sources = metadata.get("sources")
     require(
-        isinstance(sources, list) and bool(sources), f"Concept lacks provenance sources: {path}"
+        isinstance(metadata.get("content_type"), str),
+        f"Synthetic fixture page lacks content_type: {path}",
     )
-    if not isinstance(sources, list):
-        raise AssertionError("Sources metadata type guard failed")
-    for source in sources:
-        require(
-            isinstance(source, dict) and isinstance(source.get("resource"), str),
-            f"Concept source lacks resource: {path}",
-        )
+    return metadata
 
 
 def validate_index(path: Path, is_root: bool) -> None:
-    content = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-    if is_root:
-        metadata, body = frontmatter(path)
-        require(metadata == {"okf_version": "0.2"}, "Root index must declare only OKF v0.2")
-    else:
-        require(not content.startswith("---\n"), f"Subdirectory index has frontmatter: {path}")
-        body = content
+    metadata, body = frontmatter(path)
+    require(metadata.get("content_type") == "navigation", f"Index role is invalid: {path}")
+    require(bool(metadata.get("wiki_root")) is is_root, f"Index root marker is invalid: {path}")
     require(body.startswith("# "), f"Index must start with a heading: {path}")
     require("* [" in body, f"Index must enumerate concepts: {path}")
 
 
 def validate_log(path: Path) -> None:
-    lines = path.read_text(encoding="utf-8").replace("\r\n", "\n").splitlines()
+    metadata, body = frontmatter(path)
+    require(metadata.get("content_type") == "change_log", f"Log role is invalid: {path}")
+    lines = body.lstrip("\n").splitlines()
     require(bool(lines) and lines[0].startswith("# "), f"Log must start with a heading: {path}")
     date_headings = [line for line in lines if line.startswith("## ")]
     require(bool(date_headings), f"Log has no dated entries: {path}")
@@ -137,15 +104,13 @@ def validate_links(paths: list[Path]) -> None:
 
 def main() -> None:
     paths = sorted(BUNDLE.rglob("*.md"))
-    require(bool(paths), "OKF bundle contains no Markdown files")
-    concepts = [path for path in paths if path.name not in RESERVED]
+    require(bool(paths), "Synthetic wiki contains no Markdown files")
     indexes = [path for path in paths if path.name == "index.md"]
     logs = [path for path in paths if path.name == "log.md"]
-    require(len(concepts) == 28, f"Expected 28 OKF concepts, found {len(concepts)}")
-    require(len(indexes) == 6, f"Expected 6 OKF indexes, found {len(indexes)}")
-    require(len(logs) == 1, f"Expected one OKF log, found {len(logs)}")
-    for path in concepts:
-        validate_concept(path)
+    require(len(paths) == 35, f"Expected 35 synthetic wiki pages, found {len(paths)}")
+    require(len(indexes) == 6, f"Expected 6 navigation indexes, found {len(indexes)}")
+    require(len(logs) == 1, f"Expected one change log, found {len(logs)}")
+    metadata_by_path = {path: validate_page(path) for path in paths}
     for path in indexes:
         validate_index(path, path == BUNDLE / "index.md")
     for path in logs:
@@ -154,10 +119,13 @@ def main() -> None:
     print(
         {
             "status": "valid",
-            "okf_version": "0.2",
-            "concepts": len(concepts),
-            "indexes": len(indexes),
-            "logs": len(logs),
+            "pages": len(paths),
+            "knowledge_pages": sum(
+                metadata.get("content_type") not in {"navigation", "change_log"}
+                for metadata in metadata_by_path.values()
+            ),
+            "navigation_pages": len(indexes),
+            "change_logs": len(logs),
         }
     )
 

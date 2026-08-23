@@ -2,7 +2,7 @@ import argparse
 import asyncio
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
@@ -106,9 +106,10 @@ async def _documents(
     parser = MarkdownSectionParser()
     documents: list[dict[str, Any]] = []
     for source in snapshot.files:
-        if PurePosixPath(source.path).name in {"index.md", "log.md"}:
+        sections = parser.parse(source, snapshot)
+        if sections and sections[0].content_type in {"navigation", "change_log"}:
             continue
-        for section in parser.parse(source, snapshot):
+        for section in sections:
             key = hashlib.sha256(
                 f"{section.source_path}:{section.heading}:{section.chunk_index}".encode()
             ).hexdigest()
@@ -124,6 +125,8 @@ async def _documents(
                     "repository": section.authoritative_repository,
                     "commit": section.commit,
                     "classification": section.classification,
+                    "business_domain": section.business_domain,
+                    "content_type": section.content_type,
                     "concept_type": _metadata_string(section.metadata, "type"),
                     "description": _metadata_string(section.metadata, "description"),
                     "tags": _metadata_strings(section.metadata, "tags"),
@@ -201,6 +204,8 @@ def main() -> None:
                     {"name": "repository", "type": "Edm.String", "filterable": True},
                     {"name": "commit", "type": "Edm.String", "filterable": True},
                     {"name": "classification", "type": "Edm.String", "filterable": True},
+                    {"name": "business_domain", "type": "Edm.String", "filterable": True},
+                    {"name": "content_type", "type": "Edm.String", "filterable": True},
                     {"name": "concept_type", "type": "Edm.String", "filterable": True},
                     {"name": "description", "type": "Edm.String", "searchable": True},
                     {
@@ -267,6 +272,8 @@ def main() -> None:
                         {"name": "repository"},
                         {"name": "commit"},
                         {"name": "classification"},
+                        {"name": "business_domain"},
+                        {"name": "content_type"},
                         {"name": "concept_type"},
                         {"name": "description"},
                         {"name": "tags"},
