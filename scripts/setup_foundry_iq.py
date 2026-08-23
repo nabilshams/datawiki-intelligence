@@ -11,7 +11,11 @@ from azure.identity import AzureCliCredential
 
 from datawiki_intelligence.config import Settings
 from datawiki_intelligence.knowledge.factory import create_repository_provider
-from datawiki_intelligence.knowledge.parser import MarkdownSectionParser
+from datawiki_intelligence.knowledge.models import RepositoryFile, RepositorySnapshot
+from datawiki_intelligence.knowledge.parser import (
+    MarkdownSectionParser,
+    content_checksum,
+)
 
 SEARCH_SCOPE = "https://search.azure.com/.default"
 SEARCH_API_VERSION = "2026-04-01"
@@ -58,17 +62,47 @@ def _headers(credential: AzureCliCredential) -> dict[str, str]:
     }
 
 
-async def _documents() -> tuple[str, list[dict[str, Any]]]:
-    settings = Settings(
-        environment="test",
-        auth_mode="entra",
-        knowledge_source_mode="repository",
-        repository_provider="github",
-        authoritative_repository_url="https://github.com/nabilshams/datawiki-intelligence",
-        repository_branch="main",
-        repository_path_filter="samples/wiki/**/*.md",
-    )
-    snapshot = await create_repository_provider(settings).fetch_snapshot()
+async def _documents(
+    source_directory: Path | None,
+    repository_url: str,
+    commit: str | None,
+) -> tuple[str, list[dict[str, Any]]]:
+    if source_directory is None:
+        settings = Settings(
+            environment="test",
+            auth_mode="entra",
+            knowledge_source_mode="repository",
+            repository_provider="github",
+            authoritative_repository_url=repository_url,
+            repository_branch="main",
+            repository_path_filter="samples/wiki/**/*.md",
+        )
+        snapshot = await create_repository_provider(settings).fetch_snapshot()
+    else:
+        if commit is None:
+            raise ValueError("--commit is required with --source-directory")
+        files = []
+        resolved_source = source_directory.resolve()
+        resolved_working_directory = Path.cwd().resolve()
+        for path in sorted(resolved_source.rglob("*.md")):
+            relative = path.relative_to(resolved_working_directory).as_posix()
+            content = path.read_text(encoding="utf-8")
+            files.append(
+                RepositoryFile(
+                    path=relative,
+                    content=content,
+                    commit=commit,
+                    source_url=f"{repository_url}/blob/{commit}/{relative}",
+                    checksum=content_checksum(content),
+                )
+            )
+        snapshot = RepositorySnapshot(
+            provider="local-checkout",
+            authoritative_repository=repository_url,
+            branch="main",
+            commit=commit,
+            files=files,
+        )
     parser = MarkdownSectionParser()
     documents: list[dict[str, Any]] = []
     for source in snapshot.files:
@@ -110,17 +144,41 @@ def _request(
 ) -> dict[str, Any]:
     response = client.request(method, path, json=body)
     response.raise_for_status()
+    if not response.content:
+        return {}
     result: dict[str, Any] = response.json()
     return result
+
+
+def _existing_document_keys(client: httpx.Client) -> set[str]:
+    response = _request(
+        client,
+        "POST",
+        f"/indexes/{INDEX_NAME}/docs/search?api-version={SEARCH_API_VERSION}",
+        {"search": "*", "select": "id", "top": 1000},
+    )
+    return {
+        item["id"]
+        for item in response.get("value", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--search-endpoint", required=True)
+    parser.add_argument("--source-directory", type=Path)
+    parser.add_argument(
+        "--repository-url",
+        default="https://github.com/nabilshams/datawiki-intelligence",
+    )
+    parser.add_argument("--commit")
     parser.add_argument("--report", type=Path, default=Path("artifacts/foundry-iq-setup.json"))
     args = parser.parse_args()
 
-    commit, documents = asyncio.run(_documents())
+    commit, documents = asyncio.run(
+        _documents(args.source_directory, args.repository_url.rstrip("/"), args.commit)
+    )
     credential = AzureCliCredential()
     with httpx.Client(
         base_url=args.search_endpoint.rstrip("/"),
@@ -178,11 +236,16 @@ def main() -> None:
                 },
             },
         )
+        current_keys = {document["id"] for document in documents}
+        stale_keys = _existing_document_keys(client) - current_keys
+        upload_actions = documents + [
+            {"@search.action": "delete", "id": key} for key in sorted(stale_keys)
+        ]
         upload = _request(
             client,
             "POST",
             f"/indexes/{INDEX_NAME}/docs/index?api-version={SEARCH_API_VERSION}",
-            {"value": documents},
+            {"value": upload_actions},
         )
         source = _request(
             client,
@@ -231,9 +294,10 @@ def main() -> None:
     report = {
         "commit": commit,
         "documents": len(documents),
-        "index": index["name"],
-        "knowledge_source": source["name"],
-        "knowledge_base": knowledge_base["name"],
+        "deleted_stale_documents": len(stale_keys),
+        "index": index.get("name", INDEX_NAME),
+        "knowledge_source": source.get("name", KNOWLEDGE_SOURCE_NAME),
+        "knowledge_base": knowledge_base.get("name", KNOWLEDGE_BASE_NAME),
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
